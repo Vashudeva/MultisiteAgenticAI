@@ -181,6 +181,16 @@ MSAI_ROOT=/tmp/msai_test/root MSAI_SETTINGS=/tmp/msai_test/settings/cancano/sett
 
 `tests\README.md` describes the end-to-end test with the WordPress stand-in and a browser.
 
+## Working on the code from VS Code and pushing to GitHub
+
+Open this folder in VS Code (File > Open Folder). One time only: create `.vscode\tasks.json` and paste in the content of
+`tools\vscode_tasks.json`. After every change: **Ctrl+Shift+B**, type a short message, Enter. The task runs
+`tools\push_to_github.ps1`, which commits all changes, brings in newer commits from GitHub and pushes. It refuses to
+commit data files (`.shp .dbf .gpkg .h5` ...), files over 50 MB and anything that looks like a token or private key.
+Terminal > Run Task > "Push to GitHub (dry run: report only)" shows what would happen without committing or pushing.
+Needs Git for Windows and your name and GitHub e-mail set once (`git config --global user.name` / `user.email`).
+On the server, `git pull` picks the changes up (the website connector does this itself every 5 minutes).
+
 ## Licence and citation
 
 Code: MIT (`LICENSE`). Cite as in `CITATION.cff`. The InSAR products are not part of the repository.
