@@ -1,0 +1,43 @@
+.msai-app{--ink:#192832;--muted:#526574;--line:#dce5e8;--accent:#126a86;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;left:50%;transform:translateX(-50%);width:min(1440px,96vw);color:var(--ink);font-size:14px;line-height:1.5;margin:18px 0 32px}
+.msai-app *{box-sizing:border-box}
+.msai-app h2,.msai-app h3,.msai-app h4{font-family:inherit;color:var(--ink);letter-spacing:-.02em}
+.msai-app h2{font-size:clamp(22px,2.8vw,33px);margin:3px 0 4px}
+.msai-app h3{font-size:16px;margin:22px 0 6px}
+.msai-app h4{font-size:14px;margin:12px 0 4px}
+.msai-app p{margin:4px 0 10px}
+.msai-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:12px}
+.msai-eyebrow{font-size:10px;letter-spacing:.18em;font-weight:750;color:#397f8e}
+.msai-status{border-radius:30px;background:#f0f5f6;padding:8px 14px;font-size:12px;color:#365565;white-space:nowrap}
+.msai-status.on{background:#e6f4ea;color:#1e6b3a}.msai-status.off{background:#fbeee6;color:#8a4b1c}
+.msai-sites{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.msai-sites button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.msai-sites button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.msai-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.msai-dot.on{background:#2fa35a}.msai-dot.off{background:#b9c3c9}
+.msai-site-text{color:var(--muted);font-size:13px;min-height:20px}
+.msai-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.msai-map-pane,.msai-side,.msai-results{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;box-shadow:0 4px 24px rgba(30,55,70,.05)}
+#msai-map{width:100%;height:660px;background:#dfe8ea;z-index:0}
+.msai-map-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;font-size:11.5px;color:#5d6e7a}
+.msai-side{padding:18px}
+.msai-app label{font-size:12px;font-weight:650;display:block;margin:12px 0 5px}
+.msai-app select,.msai-app input,.msai-app textarea{font:inherit;color:var(--ink);width:100%;background:#fff;border:1px solid #cbd9de;border-radius:8px;min-height:38px;padding:7px 8px}
+.msai-app textarea{resize:vertical;min-height:96px}
+.msai-app select:focus,.msai-app input:focus,.msai-app textarea:focus,.msai-sites button:focus-visible{outline:2px solid #8fd0de;outline-offset:1px}
+.msai-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:#5a6d7a;margin:10px 0 2px}
+.msai-legend i{flex:1;height:10px;border-radius:5px;display:block}
+.msai-muted{color:var(--muted);font-size:12px}
+.msai-selection{background:#f5f8f9;border-radius:8px;padding:10px;font-size:12px;color:#405665;margin-top:8px}
+.msai-app button#msai-ask{margin-top:14px;border:0;border-radius:9px;background:#165d79;color:#fff;padding:11px 14px;width:100%;font-weight:700;font-size:13px;cursor:pointer}
+.msai-app button#msai-ask:disabled{opacity:.5;cursor:not-allowed}
+.msai-results{margin-top:16px;padding:18px}
+.msai-results h3{margin:0 0 10px}
+.msai-results pre{border:0;border-radius:8px;background:#f5f8f9;color:#263d49;font:13px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;min-height:80px;margin:0}
+.msai-chart{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}
+.msai-chart svg{width:100%;max-width:920px;height:auto;display:block}
+.msai-chart small{color:var(--muted)}
+.msai-area-button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;margin:5px 0;font:inherit;font-size:12.5px;cursor:pointer}
+.msai-area-button:hover{background:#fff5ef}
+.msai-pop div{font-size:12px}
+.msai-disclaimer{font-size:11px;color:#73828d;margin-top:12px!important}
+[hidden]{display:none!important}
+@media (max-width:980px){.msai-layout{grid-template-columns:1fr}#msai-map{height:520px}.msai-head{flex-direction:column;align-items:flex-start}}

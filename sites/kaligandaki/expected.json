@@ -1,0 +1,96 @@
+{
+ "_note": "Values reported in the manuscript (Table 5, Fig. 5, Sect. 3). 'selftest' recomputes them from the source products.",
+ "points": {
+  "ascending": 20000,
+  "descending": 18649,
+  "vertical": 5645,
+  "east": 5686
+ },
+ "clusters_and_points": {
+  "ascending": {
+   "none": [
+    93,
+    1601
+   ],
+   "elevation": [
+    97,
+    1605
+   ]
+  },
+  "descending": {
+   "none": [
+    113,
+    2102
+   ],
+   "elevation": [
+    97,
+    1662
+   ]
+  },
+  "vertical": {
+   "none": [
+    38,
+    779
+   ],
+   "elevation": [
+    35,
+    527
+   ]
+  },
+  "east": {
+   "none": [
+    32,
+    486
+   ],
+   "elevation": [
+    31,
+    446
+   ]
+  }
+ },
+ "share_of_cluster_points_retained": {
+  "ascending": 0.89,
+  "descending": 0.41,
+  "vertical": 0.35,
+  "east": 0.81
+ },
+ "headworks_cluster_points_raw_to_adjusted": {
+  "ascending": [
+   0,
+   0
+  ],
+  "descending": [
+   309,
+   16
+  ],
+  "vertical": [
+   187,
+   0
+  ],
+  "east": [
+   62,
+   34
+  ]
+ },
+ "velocity_elevation_gradient_mm_yr_per_km": {
+  "ascending": -2.2,
+  "descending": -10.2,
+  "vertical": -12.0
+ },
+ "spearman_velocity_elevation": {
+  "ascending": -0.17,
+  "descending": -0.59,
+  "vertical": -0.61
+ },
+ "zone_D_double_difference_elevation_adjusted": {
+  "vertical": [
+   -3.3,
+   0.5
+  ],
+  "descending": [
+   -3.3,
+   0.6
+  ]
+ },
+ "cluster_of_vertical_point_1250": 10
+}

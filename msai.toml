@@ -1,0 +1,53 @@
+# Multisite InSAR agent: settings shared by all sites.
+# A site's sites/<site>/settings.toml may override any key below.
+# Folders: everything this repository writes goes to MSAI_ROOT (default: the folder that contains
+# this repository, i.e. G:\InSAR\MultisiteAgenticAI on GEOK_Lab1).
+
+[sites]
+# Sites whose website connector 'msai web' starts. Remove one to take it off the page.
+enabled = ["kaligandaki", "cancano", "indirasagar"]
+
+[llm]                            # local Ollama only (questions and data stay on the server)
+base_url = "http://127.0.0.1:11434/v1"
+model = "qwen2.5:7b"
+planner_model = ""               # optional separate planner (e.g. a fine-tuned model)
+max_steps = 4
+timeout_s = 180
+
+[ollama]
+# The Ollama installation and models already on the server, used READ-ONLY (nothing is copied or
+# downloaded). 'msai web' starts it only if it is not running already (e.g. by the Kali Gandaki
+# connector); its log and home folder then go to <MSAI_ROOT>\work.
+exe = 'G:\InSAR\Kaligandaki\Langgraph\ollama\ollama.exe'
+models = 'G:\InSAR\Kaligandaki\Langgraph\ollama-models'
+
+[web]                            # website connector: https://e2e-future.org/multisiteai/
+site = "https://e2e-future.org"
+namespace = "msai/v1"            # REST namespace of the msai-map plugin (the kali/v1 pages are separate)
+page = "multisiteai"             # page slug (the plugin also works with the shortcode [msai_map])
+publish_points = true            # upload the map point layers whenever a product changes
+publish_max_points = 60000       # per layer, for the map only; the agent always uses every point
+poll_seconds = 4                 # how often each connector asks the website for new questions
+heartbeat_seconds = 30           # the page shows a site as "offline" after 90 s without contact
+data_check_minutes = 10          # how often to look for changed products
+git_check_minutes = 5            # how often to pull new commits from GitHub (0 = never)
+
+[screening]                      # candidate-cluster screening (Kali Gandaki manuscript Sect. 2.1)
+neighbour_radius_m = 100
+min_neighbours = 5
+min_abs_velocity = 5.0           # mm/yr
+min_detrended_corr = 0.65
+max_local_difference = 3.0       # mm/yr
+max_residual_rmse = 12.0         # mm
+cluster_link_m = 100
+min_cluster_size = 5
+max_neighbours = 0               # 0 = every neighbour within neighbour_radius_m; a site may set e.g. 64
+
+[elevation_check]                # displacement-elevation gradient (Eqs. 6-9)
+far_field_m = 1000
+sample_points = 3000
+seed = 0
+round_decimals = 3
+
+[zones]
+min_points = 5

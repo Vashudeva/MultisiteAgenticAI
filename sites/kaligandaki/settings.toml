@@ -1,0 +1,93 @@
+# Kali Gandaki A hydropower scheme (Nepal) - SARscape E-SBAS, ascending + descending + decomposition
+# ---------------------------------------------------------------------------------------------
+# The SARscape products are READ where they already are (G:\InSAR\Kaligandaki\Sarscape); nothing
+# is copied and nothing is written there. The existing Kali Gandaki agent and its pages are untouched.
+# work_root is inside MSAI_ROOT (G:\InSAR\MultisiteAgenticAI\work\kaligandaki).
+
+[paths]
+data_root = 'G:\InSAR\Kaligandaki\Sarscape'
+work_root = 'work\kaligandaki'          # relative to MSAI_ROOT
+sites = 'sites.geojson'                 # relative to this folder
+masks = 'masks.geojson'
+
+[products.ascending]
+file = 'ASC\2_ESBAS_processing\geocoding\2_PS_DS_75_0.shp'
+kind = "los"
+geometry = "ascending"
+method = "SARscape E-SBAS (PS + DS)"
+label = "Ascending LOS (track 158, E-SBAS)"
+elevation_field = "Z"
+expected_points = 20000
+
+[products.descending]
+file = 'DSC\2_ESBAS_processing\geocoding\2_PS_DS_75_0.shp'
+kind = "los"
+geometry = "descending"
+method = "SARscape E-SBAS (PS + DS)"
+label = "Descending LOS (track 92, E-SBAS)"
+elevation_field = "Z"
+expected_points = 18649
+
+[products.vertical]
+file = 'shape combination\S-BAS\ASC_DSC2_PS_DS_75_0_decomposed_vertical.shp'
+kind = "vertical"
+method = "SARscape E-SBAS, ascending + descending decomposition"
+label = "Vertical (ascending + descending decomposition)"
+elevation_field = "h"
+mask = "settling_basin_water_surface"
+expected_points = 5645
+shift_deg = [-0.00016521, -0.00013480]   # see note below
+
+[products.east]
+file = 'shape combination\S-BAS\ASC_DSC2_PS_DS_75_0_decomposed_east.shp'
+kind = "east"
+method = "SARscape E-SBAS, ascending + descending decomposition"
+label = "East-west (ascending + descending decomposition)"
+elevation_field = "h"
+expected_points = 5686
+shift_deg = [-0.00015071, -0.00014495]   # see note below
+
+# Note on shift_deg: in the copies of the vertical and east-west products used for the
+# manuscript, every point lies about 22 m south-west of the position SARscape gives
+# (its lon/lat fields). These shifts reproduce the manuscript. Set both to [0.0, 0.0] to use
+# SARscape positions (open author decision; see the project notes).
+
+# Open-source (ASF HyP3 + MintPy) points already produced for Kali Gandaki can be shown as extra
+# datasets, read where they are (no re-processing). Uncomment after checking the file names:
+# [products.os_ascending]
+# file = 'G:\InSAR\Kaligandaki\Langgraph\opensource\points\hyp3_no\os_native_ascending.gpkg'
+# kind = "los"
+# geometry = "ascending"
+# method = "ASF HyP3 + MintPy"
+# label = "Ascending LOS (open source, HyP3 + MintPy)"
+# words = "open[- ]source ascending|hyp3 ascending|mintpy ascending"
+# elevation_field = "Z"
+# optional = true
+
+[site]
+name = "Kali Gandaki A (Nepal)"
+description = "the Kali Gandaki A hydropower scheme, Nepal (headworks, desander, tunnel and powerhouse area)"
+reference_name = "the headworks"
+reference_slug = "headworks"     # result keys keep the names used in the manuscript
+reference_lon = 83.58004
+reference_lat = 27.97792
+metric_crs = "EPSG:32644"        # UTM 44N
+reference_radius_m = 250         # circle used for "points near the headworks" counts
+
+[zones]                          # local double differences (Sect. 2.5.2)
+group = "headworks"
+min_points = 5
+
+[llm]
+# few-shot examples used by the planner (as in the Kali Gandaki agent)
+examples = [
+  'Q: Which cluster contains vertical point 1250? Show its history.',
+  '{"steps":[{"action":"cluster_lookup","dataset":"vertical","params":{"point_id":1250}},{"action":"cluster_series","dataset":"vertical","params":{"cluster_id":"from_lookup"}}],"missing_information":null}',
+  'Q: Analyse zone D in the vertical and descending products after the elevation adjustment.',
+  '{"steps":[{"action":"site","dataset":"vertical","params":{"site":"zone D","correction":"elevation"}},{"action":"site","dataset":"descending","params":{"site":"zone D","correction":"elevation"}}],"missing_information":null}',
+  'Q: Analyse the landslide near the village.',
+  '{"steps":[],"missing_information":"Give the dataset and the longitude/latitude (or a registered site name)."}',
+]
+
+[web]
+datasets = ["vertical", "east", "ascending", "descending"]   # order on the page

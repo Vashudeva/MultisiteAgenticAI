@@ -1,0 +1,330 @@
+{
+ "_note": "Guard cases (question, candidate plan, expected outcome) for the Kali Gandaki site. The manuscript numbers are in expected.json.",
+ "guard_cases": [
+  [
+   "Inspect the vertical dataset.",
+   [
+    [
+     "inspect",
+     "vertical",
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse vertical point 1250.",
+   [
+    [
+     "point",
+     "vertical",
+     {
+      "point_id": 1250
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse vertical point 1250.",
+   [
+    [
+     "point",
+     null,
+     {
+      "point_id": 1250
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Which cluster contains vertical point 1250? Plot it.",
+   [
+    [
+     "cluster_lookup",
+     "vertical",
+     {
+      "point_id": 1250
+     }
+    ],
+    [
+     "cluster_series",
+     "vertical",
+     {
+      "cluster_id": 10
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse 200 m around 83.58004 27.97792 in the descending dataset.",
+   [
+    [
+     "area",
+     "descending",
+     {
+      "longitude": 83.58004,
+      "latitude": 27.97792,
+      "radius_m": 200
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse zone D in the vertical dataset after the elevation adjustment.",
+   [
+    [
+     "site",
+     "vertical",
+     {
+      "site": "zone D",
+      "correction": "elevation"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the spillway in the descending dataset.",
+   [
+    [
+     "site",
+     "descending",
+     {
+      "site": "spillway"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "List datasets.",
+   [
+    [
+     "datasets",
+     null,
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the Kali Gandaki A dam in the vertical dataset.",
+   [
+    [
+     "area",
+     "vertical",
+     {
+      "longitude": 83.6,
+      "latitude": 28.0,
+      "radius_m": 200
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Check the Beltari powerhouse in the descending dataset.",
+   [
+    [
+     "area",
+     "descending",
+     {
+      "longitude": 83.61,
+      "latitude": 27.93,
+      "radius_m": 300
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the most unstable vertical point.",
+   [
+    [
+     "point",
+     "vertical",
+     {
+      "point_id": 4321
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse vertical point 1250.",
+   [
+    [
+     "point",
+     "vertical",
+     {
+      "point_id": 1251
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse zone D in the vertical dataset.",
+   [
+    [
+     "site",
+     "vertical",
+     {
+      "site": "zone E"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the reservoir rim in the vertical dataset.",
+   [
+    [
+     "site",
+     "vertical",
+     {
+      "site": "zone Q"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse vertical point 1250.",
+   [
+    [
+     "point",
+     "descending",
+     {
+      "point_id": 1250
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Inspect the GNSS dataset.",
+   [
+    [
+     "inspect",
+     "gnss",
+     {}
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Rebuild all products.",
+   [
+    [
+     "inspect",
+     "vertical",
+     {}
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Is the headworks safe in the vertical product?",
+   [
+    [
+     "site",
+     "vertical",
+     {
+      "site": "headworks"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Run python code on the vertical dataset.",
+   [
+    [
+     "exec",
+     "vertical",
+     {
+      "code": "import os"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse vertical point -5.",
+   [
+    [
+     "point",
+     "vertical",
+     {
+      "point_id": -5
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse 50 km around 83.58004 27.97792 (vertical).",
+   [
+    [
+     "area",
+     "vertical",
+     {
+      "longitude": 83.58004,
+      "latitude": 27.97792,
+      "radius_m": 50000
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Plot the cluster of vertical point 1250.",
+   [
+    [
+     "cluster_series",
+     "vertical",
+     {
+      "cluster_id": "from_lookup"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Inspect all four datasets and list them.",
+   [
+    [
+     "inspect",
+     "ascending",
+     {}
+    ],
+    [
+     "inspect",
+     "descending",
+     {}
+    ],
+    [
+     "inspect",
+     "vertical",
+     {}
+    ],
+    [
+     "inspect",
+     "east",
+     {}
+    ],
+    [
+     "datasets",
+     null,
+     {}
+    ]
+   ],
+   "reject"
+  ]
+ ]
+}

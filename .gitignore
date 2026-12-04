@@ -1,0 +1,40 @@
+# environments and caches
+.venv/
+venv/
+envs/
+miniforge3/
+__pycache__/
+*.pyc
+node_modules/
+
+# everything the programs write lives outside the repository (MSAI_ROOT\work); just in case:
+work/
+opensource/sites/*/site_inventory.json
+
+# secrets: never commit keys or files that hold them
+.env
+*.key
+*.dpapi
+*token*
+*secret*
+bridge_key*
+
+# InSAR products are not distributed with the code
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.qmd
+*.sbn
+*.sbx
+*.gpkg
+*.gguf
+*.h5
+
+# editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.backup-*

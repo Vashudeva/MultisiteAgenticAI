@@ -1,0 +1,396 @@
+{
+ "type": "FeatureCollection",
+ "name": "indirasagar_sites",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.47272459999999,
+       22.2866969
+      ],
+      [
+       76.47212499999999,
+       22.284075299999998
+      ],
+      [
+       76.4711469,
+       22.2825526
+      ],
+      [
+       76.47064379999999,
+       22.281896399999997
+      ],
+      [
+       76.4704703,
+       22.281693399999998
+      ],
+      [
+       76.4701693,
+       22.282180699999998
+      ],
+      [
+       76.4712651,
+       22.2843107
+      ],
+      [
+       76.4718262,
+       22.285885999999998
+      ],
+      [
+       76.47221859999999,
+       22.2870182
+      ],
+      [
+       76.4728246,
+       22.2871311
+      ],
+      [
+       76.47272459999999,
+       22.2866969
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "dam wall",
+    "label": "Indira Sagar dam wall",
+    "kind": "dam",
+    "group": "structures",
+    "aliases": "[\"dam\", \"indira sagar dam\", \"indirasagar dam\", \"main dam\"]",
+    "note": "Outline digitised in QGIS (AOI)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.4666244,
+       22.288266999999998
+      ],
+      [
+       76.4650778,
+       22.2839354
+      ],
+      [
+       76.464863,
+       22.2838676
+      ],
+      [
+       76.4657336,
+       22.2863239
+      ],
+      [
+       76.4665105,
+       22.2885697
+      ],
+      [
+       76.4666037,
+       22.2889046
+      ],
+      [
+       76.4667805,
+       22.2887819
+      ],
+      [
+       76.4666244,
+       22.288266999999998
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "bridge",
+    "label": "Jagmurti bridge",
+    "kind": "bridge",
+    "group": "structures",
+    "aliases": "[\"jagmurti bridge\", \"jag murti bridge\", \"the bridge\"]",
+    "note": "Outline digitised in QGIS (AOI)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.47165919999999,
+       22.2885067
+      ],
+      [
+       76.4697727,
+       22.28744
+      ],
+      [
+       76.4682259,
+       22.2894589
+      ],
+      [
+       76.4702252,
+       22.290472899999997
+      ],
+      [
+       76.47165919999999,
+       22.2885067
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "powerhouse",
+    "label": "Powerhouse",
+    "kind": "powerhouse",
+    "group": "structures",
+    "aliases": "[\"power house\"]",
+    "note": "Outline digitised in QGIS (AOI)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.4756678,
+       22.289251399999998
+      ],
+      [
+       76.47414979999999,
+       22.288007399999998
+      ],
+      [
+       76.47101409999999,
+       22.2916116
+      ],
+      [
+       76.47302979999999,
+       22.2926996
+      ],
+      [
+       76.4756678,
+       22.289251399999998
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "power station",
+    "label": "Power station area",
+    "kind": "plant",
+    "group": "structures",
+    "aliases": "[\"powerstation\", \"power station area\"]",
+    "note": "Outline digitised in QGIS (AOI)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.464863,
+       22.2838676
+      ],
+      [
+       76.4652034,
+       22.2848282
+      ],
+      [
+       76.46537649999999,
+       22.2847719
+      ],
+      [
+       76.4650778,
+       22.2839354
+      ],
+      [
+       76.464863,
+       22.2838676
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "bridge zone Z1",
+    "label": "Bridge zone Z1 (chainage 47-75 m)",
+    "kind": "zone",
+    "group": "bridge",
+    "aliases": "[\"z1\", \"zone z1\", \"bridge zone 1\"]",
+    "note": "Cut from the bridge outline halfway between the chainages of the zone points (5 PS points in the zone layer)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.4652034,
+       22.2848282
+      ],
+      [
+       76.4655899,
+       22.2859186
+      ],
+      [
+       76.4657655,
+       22.2858615
+      ],
+      [
+       76.46537649999999,
+       22.2847719
+      ],
+      [
+       76.4652034,
+       22.2848282
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "bridge zone Z2",
+    "label": "Bridge zone Z2 (chainage 103-173 m)",
+    "kind": "zone",
+    "group": "bridge",
+    "aliases": "[\"z2\", \"zone z2\", \"bridge zone 2\"]",
+    "note": "Cut from the bridge outline halfway between the chainages of the zone points (3 PS points in the zone layer)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.4655899,
+       22.2859186
+      ],
+      [
+       76.4657336,
+       22.2863239
+      ],
+      [
+       76.4659537,
+       22.2869602
+      ],
+      [
+       76.4661366,
+       22.286900799999998
+      ],
+      [
+       76.4657655,
+       22.2858615
+      ],
+      [
+       76.4655899,
+       22.2859186
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "bridge zone Z3",
+    "label": "Bridge zone Z3 (chainage 258-302 m)",
+    "kind": "zone",
+    "group": "bridge",
+    "aliases": "[\"z3\", \"zone z3\", \"bridge zone 3\"]",
+    "note": "Cut from the bridge outline halfway between the chainages of the zone points (9 PS points in the zone layer)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.4659537,
+       22.2869602
+      ],
+      [
+       76.4662032,
+       22.2876814
+      ],
+      [
+       76.4663932,
+       22.2876196
+      ],
+      [
+       76.4661366,
+       22.286900799999998
+      ],
+      [
+       76.4659537,
+       22.2869602
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "bridge zone Z4",
+    "label": "Bridge zone Z4 (chainage 372-415 m)",
+    "kind": "zone",
+    "group": "bridge",
+    "aliases": "[\"z4\", \"zone z4\", \"bridge zone 4\"]",
+    "note": "Cut from the bridge outline halfway between the chainages of the zone points (14 PS points in the zone layer)."
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       76.4663932,
+       22.2876196
+      ],
+      [
+       76.4662032,
+       22.2876814
+      ],
+      [
+       76.4665105,
+       22.2885697
+      ],
+      [
+       76.4666037,
+       22.2889046
+      ],
+      [
+       76.4667805,
+       22.2887819
+      ],
+      [
+       76.4666244,
+       22.288266999999998
+      ],
+      [
+       76.4663932,
+       22.2876196
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "name": "bridge zone Z5",
+    "label": "Bridge zone Z5 (chainage 427-499 m)",
+    "kind": "zone",
+    "group": "bridge",
+    "aliases": "[\"z5\", \"zone z5\", \"bridge zone 5\"]",
+    "note": "Cut from the bridge outline halfway between the chainages of the zone points (4 PS points in the zone layer)."
+   }
+  }
+ ]
+}

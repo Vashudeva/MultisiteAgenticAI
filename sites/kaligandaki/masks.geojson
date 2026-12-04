@@ -1,0 +1,135 @@
+{
+ "type": "FeatureCollection",
+ "name": "masks",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "settling_basin_water_surface",
+    "test_fields": "lon,lat",
+    "description": "Footprint of the 41 points removed by hand from the decomposed vertical product (water surface of the settling basins). Applying it to the 5,686-point vertical product gives the 5,645-point product used in the manuscript. Points are tested with their lon/lat attribute fields."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5796984,
+       27.9777701
+      ],
+      [
+       83.5796384,
+       27.9777801
+      ],
+      [
+       83.5796313,
+       27.9777851
+      ],
+      [
+       83.5794913,
+       27.9780351
+      ],
+      [
+       83.5794906,
+       27.9780366
+      ],
+      [
+       83.5794406,
+       27.9781766
+      ],
+      [
+       83.5794432,
+       27.9781874
+      ],
+      [
+       83.5799232,
+       27.9786274
+      ],
+      [
+       83.5799249,
+       27.9786286
+      ],
+      [
+       83.5802449,
+       27.9788186
+      ],
+      [
+       83.5802484,
+       27.9788199
+      ],
+      [
+       83.5806884,
+       27.9788899
+      ],
+      [
+       83.5806979,
+       27.9788861
+      ],
+      [
+       83.5807979,
+       27.9787561
+      ],
+      [
+       83.5808,
+       27.9787508
+      ],
+      [
+       83.58081,
+       27.9786208
+      ],
+      [
+       83.5808091,
+       27.9786158
+      ],
+      [
+       83.5807491,
+       27.9784858
+      ],
+      [
+       83.5807468,
+       27.9784827
+      ],
+      [
+       83.5806068,
+       27.9783527
+      ],
+      [
+       83.5806058,
+       27.9783519
+      ],
+      [
+       83.5803558,
+       27.9781719
+      ],
+      [
+       83.5803556,
+       27.9781717
+      ],
+      [
+       83.5798656,
+       27.9778417
+      ],
+      [
+       83.579864,
+       27.9778408
+      ],
+      [
+       83.579704,
+       27.9777708
+      ],
+      [
+       83.5796984,
+       27.9777701
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

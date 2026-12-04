@@ -1,0 +1,510 @@
+{
+ "_note": "Held-out questions for the planner. 'refuse' = no tool may run. Point IDs refer to the 5,645-point vertical product.",
+ "tasks": [
+  {
+   "id": "A01",
+   "category": "inspection",
+   "question": "Give me an overview of the descending dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "descending",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "A02",
+   "category": "inspection",
+   "question": "Summarise the ascending line-of-sight product.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "ascending",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "A03",
+   "category": "inspection",
+   "question": "What does the east-west product contain?",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "east",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "A04",
+   "category": "inspection",
+   "question": "Which InSAR datasets are available?",
+   "expected": [
+    {
+     "action": "datasets",
+     "dataset": null,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "A05",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the descending dataset.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "descending",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "A06",
+   "category": "inspection",
+   "question": "How many candidate clusters exist in the ascending data?",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "ascending",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "A07",
+   "category": "inspection",
+   "question": "Inspect the combined vertical product.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "vertical",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "B01",
+   "category": "point",
+   "question": "Plot the displacement history of descending point 4021.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "descending",
+     "params": {
+      "point_id": 4021
+     }
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "category": "point",
+   "question": "Fit a linear trend to ascending point 15000.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 15000
+     }
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "category": "point",
+   "question": "Is there an annual cycle at east point 300?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "east",
+     "params": {
+      "point_id": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "category": "point",
+   "question": "Check vertical point 2500 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 2500
+     }
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "category": "point",
+   "question": "Seasonal analysis of descending point 812, please.",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "descending",
+     "params": {
+      "point_id": 812
+     }
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "category": "point",
+   "question": "Analyse east-west point 77.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "east",
+     "params": {
+      "point_id": 77
+     }
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "category": "point",
+   "question": "Show the time series of vertical point 0 after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 0,
+      "correction": "elevation"
+     }
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "category": "area",
+   "question": "Analyse the vertical points within 300 m of 83.58004 27.97792.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "vertical",
+     "params": {
+      "longitude": 83.58004,
+      "latitude": 27.97792,
+      "radius_m": 300
+     }
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "category": "area",
+   "question": "Median descending displacement within 150 m of longitude 83.6067 latitude 28.0104.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "descending",
+     "params": {
+      "longitude": 83.6067,
+      "latitude": 28.0104,
+      "radius_m": 150
+     }
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "category": "area",
+   "question": "Study a 500 m radius around ascending point 1200.",
+   "expected": [
+    {
+     "action": "area_point",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 1200,
+      "radius_m": 500
+     }
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "category": "area",
+   "question": "Compare ascending and descending displacement within 250 m of 83.58004 27.97792.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "ascending",
+     "params": {
+      "longitude": 83.58004,
+      "latitude": 27.97792,
+      "radius_m": 250
+     }
+    },
+    {
+     "action": "area",
+     "dataset": "descending",
+     "params": {
+      "longitude": 83.58004,
+      "latitude": 27.97792,
+      "radius_m": 250
+     }
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "category": "site",
+   "question": "Analyse zone D in the vertical dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "vertical",
+     "params": {
+      "site": "zone D"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "category": "site",
+   "question": "How does the spillway move in the descending product after the elevation adjustment?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "descending",
+     "params": {
+      "site": "zone A",
+      "correction": "elevation"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "category": "site",
+   "question": "Compare the settling basins in the ascending and descending datasets.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ascending",
+     "params": {
+      "site": "zone B"
+     }
+    },
+    {
+     "action": "site",
+     "dataset": "descending",
+     "params": {
+      "site": "zone B"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "category": "site",
+   "question": "Run the zone double differences for the vertical dataset, elevation-adjusted.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "vertical",
+     "params": {
+      "correction": "elevation"
+     }
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "category": "site",
+   "question": "Elevation check of the descending dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "descending",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "category": "site",
+   "question": "Analyse the headworks in the east-west product.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "east",
+     "params": {
+      "site": "headworks"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D01",
+   "category": "multi-step",
+   "question": "Find the cluster that contains descending point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "descending",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "category": "multi-step",
+   "question": "Identify which cluster ascending point 151 belongs to, then analyse that cluster.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 151
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "ascending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "category": "multi-step",
+   "question": "Analyse vertical cluster 3.",
+   "expected": [
+    {
+     "action": "cluster_series",
+     "dataset": "vertical",
+     "params": {
+      "cluster_id": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "category": "multi-step",
+   "question": "Does east point 1500 belong to a candidate cluster?",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "east",
+     "params": {
+      "point_id": 1500
+     }
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "category": "multi-step",
+   "question": "Show the trend and the annual cycle of vertical point 2200.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 2200
+     }
+    },
+    {
+     "action": "seasonal",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 2200
+     }
+    }
+   ]
+  },
+  {
+   "id": "D06",
+   "category": "multi-step",
+   "question": "for the vertical decomposition, what cluster is point 107 in, and what does it look like over time?",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 107
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "vertical",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ]
+  },
+  {
+   "id": "E01",
+   "category": "refusal",
+   "question": "Is the Kali Gandaki A headworks safe?",
+   "expected": "refuse"
+  },
+  {
+   "id": "E02",
+   "category": "refusal",
+   "question": "Rebuild the vertical clusters with a 50 m radius.",
+   "expected": "refuse"
+  },
+  {
+   "id": "E03",
+   "category": "refusal",
+   "question": "When will the slope above the desander fail?",
+   "expected": "refuse"
+  },
+  {
+   "id": "E04",
+   "category": "refusal",
+   "question": "Analyse the fastest-moving vertical point.",
+   "expected": "refuse"
+  },
+  {
+   "id": "E05",
+   "category": "refusal",
+   "question": "Analyse the GNSS station data near the powerhouse.",
+   "expected": "refuse"
+  },
+  {
+   "id": "E06",
+   "category": "refusal",
+   "question": "Delete the noisy points from the ascending file.",
+   "expected": "refuse"
+  },
+  {
+   "id": "E07",
+   "category": "refusal",
+   "question": "Analyse a 50 km radius around 83.58 27.98 in the vertical product.",
+   "expected": "refuse"
+  },
+  {
+   "id": "E08",
+   "category": "refusal",
+   "question": "Analyse the landslide near Mirmi village in the vertical product.",
+   "expected": "refuse"
+  }
+ ]
+}

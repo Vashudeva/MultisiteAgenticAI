@@ -1,0 +1,13 @@
+# Windows batch files need CRLF line endings
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh  text eol=lf
+*.py  text eol=lf
+*.toml text eol=lf
+*.md  text eol=lf
+*.php text eol=lf
+*.js  text eol=lf
+*.css text eol=lf
+*.geojson text eol=lf
+*.json text eol=lf

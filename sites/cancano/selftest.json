@@ -1,0 +1,199 @@
+{
+ "_note": "Guard cases for the Cancano site (question, candidate plan, expected outcome).",
+ "guard_cases": [
+  [
+   "Inspect the ascending dataset.",
+   [
+    [
+     "inspect",
+     "ascending",
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse descending point 1250.",
+   [
+    [
+     "point",
+     "descending",
+     {
+      "point_id": 1250
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the Cancano II dam in the vertical dataset.",
+   [
+    [
+     "site",
+     "vertical",
+     {
+      "site": "Cancano II dam"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the San Giacomo dam in the ascending and descending products after the elevation adjustment.",
+   [
+    [
+     "site",
+     "ascending",
+     {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    ],
+    [
+     "site",
+     "descending",
+     {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Run the zone double differences for the vertical dataset.",
+   [
+    [
+     "zones",
+     "vertical",
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse 150 m around 10.3192 46.5163 in the east dataset.",
+   [
+    [
+     "area",
+     "east",
+     {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 150
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse both LOS geometries at point 7.",
+   [
+    [
+     "point",
+     "ascending",
+     {
+      "point_id": 7
+     }
+    ],
+    [
+     "point",
+     "descending",
+     {
+      "point_id": 7
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the Cancano II dam in the vertical dataset.",
+   [
+    [
+     "site",
+     "vertical",
+     {
+      "site": "San Giacomo dam"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the spillway in the ascending dataset.",
+   [
+    [
+     "site",
+     "ascending",
+     {
+      "site": "spillway"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the dam crest at 10.3 46.5 in the vertical dataset.",
+   [
+    [
+     "area",
+     "vertical",
+     {
+      "longitude": 10.31,
+      "latitude": 46.51,
+      "radius_m": 200
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Is the Cancano II dam safe?",
+   [
+    [
+     "site",
+     "vertical",
+     {
+      "site": "Cancano II dam"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse ascending point 1250.",
+   [
+    [
+     "point",
+     "descending",
+     {
+      "point_id": 1250
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the open-source ascending dataset.",
+   [
+    [
+     "inspect",
+     "ascending",
+     {}
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Inspect the GNSS dataset.",
+   [
+    [
+     "inspect",
+     "gnss",
+     {}
+    ]
+   ],
+   "reject"
+  ]
+ ]
+}
