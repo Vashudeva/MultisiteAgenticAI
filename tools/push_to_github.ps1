@@ -14,6 +14,7 @@
          and anything that looks like a token or private key
       4. commits with your message
       5. brings in newer commits from GitHub (rebase), or joins the two histories the first time
+         (on that first join your folder wins wherever a file differs; GitHub's version stays in the history)
       6. pushes to GitHub
 
     No token, key or password is read, written or stored by this script.
@@ -147,7 +148,12 @@ if ($remoteHas) {
         Warn 'Local and GitHub histories are unrelated (first synchronisation). Joining them; no file is lost.'
         $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
         Run branch "backup-before-join-$stamp"
-        & git merge $remoteRef --allow-unrelated-histories -X renormalize -m 'Join local history with GitHub'
+        $differ = @(Ask diff --ignore-cr-at-eol --name-only --diff-filter=M HEAD $remoteRef)
+        if ($differ.Count -gt 0) {
+            Warn 'These files differ from the GitHub copy (.cmd files only in line endings). Your folder version is kept; the GitHub version stays in the history:'
+            $differ | ForEach-Object { Write-Host "    $_" }
+        }
+        & git merge $remoteRef --allow-unrelated-histories -X renormalize -X ours -m 'Join local history with GitHub'
         if ($LASTEXITCODE -ne 0) {
             Fail 'The merge needs your decision. In VS Code open Source Control, resolve the files marked C (Accept Current Change keeps your local file), commit, then run the task again.'
         }
