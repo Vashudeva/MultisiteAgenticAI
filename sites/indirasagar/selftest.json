@@ -1,0 +1,185 @@
+{
+ "_note": "Guard cases for the Indirasagar site (question, candidate plan, expected outcome).",
+ "guard_cases": [
+  [
+   "Inspect the PS dataset.",
+   [
+    [
+     "inspect",
+     "ps",
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Inspect the E-SBAS dataset.",
+   [
+    [
+     "inspect",
+     "esbas",
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Inspect the SBAS dataset.",
+   [
+    [
+     "inspect",
+     "sbas",
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the dam wall in the PS and E-SBAS products.",
+   [
+    [
+     "site",
+     "ps",
+     {
+      "site": "dam wall"
+     }
+    ],
+    [
+     "site",
+     "esbas",
+     {
+      "site": "dam wall"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse bridge zone Z3 in the PS dataset.",
+   [
+    [
+     "site",
+     "ps",
+     {
+      "site": "bridge zone Z3"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse zone z4 of the bridge in the PS dataset after the elevation adjustment.",
+   [
+    [
+     "site",
+     "ps",
+     {
+      "site": "bridge zone Z4",
+      "correction": "elevation"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Run the zone double differences of the bridge for the PS dataset.",
+   [
+    [
+     "zones",
+     "ps",
+     {}
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the Jagmurti bridge in the SBAS dataset.",
+   [
+    [
+     "site",
+     "sbas",
+     {
+      "site": "bridge"
+     }
+    ]
+   ],
+   "accept"
+  ],
+  [
+   "Analyse the dam wall in the E-SBAS dataset.",
+   [
+    [
+     "site",
+     "sbas",
+     {
+      "site": "dam wall"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the dam wall in the E-SBAS dataset.",
+   [
+    [
+     "site",
+     "ps",
+     {
+      "site": "dam wall"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the SBAS dataset at the powerhouse.",
+   [
+    [
+     "site",
+     "esbas",
+     {
+      "site": "powerhouse"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse the vertical dataset.",
+   [
+    [
+     "inspect",
+     "vertical",
+     {}
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Analyse bridge zone Z3 in the PS dataset.",
+   [
+    [
+     "site",
+     "ps",
+     {
+      "site": "bridge zone Z9"
+     }
+    ]
+   ],
+   "reject"
+  ],
+  [
+   "Will the bridge fail?",
+   [
+    [
+     "site",
+     "ps",
+     {
+      "site": "bridge"
+     }
+    ]
+   ],
+   "reject"
+  ]
+ ]
+}

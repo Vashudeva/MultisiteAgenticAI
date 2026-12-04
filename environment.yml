@@ -1,0 +1,29 @@
+# One Python environment for the agent, the website connector and the open-source chain (Windows, conda-forge).
+# Created by setup_server.cmd in <MSAI_ROOT>\envs\msai.
+name: msai
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - mintpy=1.6.4
+  - hyp3_sdk
+  - asf_search
+  - gdal
+  - h5py
+  - numpy
+  - scipy
+  - pandas
+  - geopandas
+  - pyogrio
+  - shapely>=2
+  - pyproj
+  - matplotlib
+  - pyaps3          # ERA5 correction (optional)
+  - cdsapi
+  - truststore      # certificate checks through the Windows certificate store
+  - pip
+  - pip:
+      - langgraph>=1,<2
+      - langchain-core>=1,<2
+      - mcp>=1.20,<2
+      - openai>=1.40,<3

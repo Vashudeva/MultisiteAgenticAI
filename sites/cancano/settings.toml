@@ -1,0 +1,97 @@
+# San Giacomo and Cancano II dams (upper Adda River, Valdidentro, Italy) - SARscape PS
+# ---------------------------------------------------------------------------------------------
+# Only these SARscape folders are used (read-only):
+#   F:\InSAR_122\Cancano diga, Adda River\Ascending\Preferences_PS_processing
+#   F:\InSAR_122\Cancano diga, Adda River\Descending\Preference_PS_processing
+#   F:\InSAR_122\Cancano diga, Adda River\Combined Shape
+# 'file' is the expected location; if it is not there, the first 'find' pattern that matches a file
+# (searched only inside the folder it names) is used. 'msai cancano check' prints which file was taken,
+# 'msai cancano discover' lists every point product in the folder.
+
+[paths]
+data_root = 'F:\InSAR_122\Cancano diga, Adda River'
+work_root = 'work\cancano'              # relative to MSAI_ROOT
+sites = 'sites.geojson'
+
+[products.ascending]
+file = 'Ascending\Preferences_PS_processing\geocoding\Preferences_PS_55_0.shp'
+find = ['Ascending/Preferences_PS_processing/**/Preference*_PS_55_0.shp',
+        'Ascending/Preferences_PS_processing/**/*_PS_55_0.shp']
+kind = "los"
+geometry = "ascending"
+method = "SARscape PS (55% threshold)"
+label = "Ascending LOS (PS)"
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )\\bascending|\\basc\\b"
+elevation_field = "Z"
+
+[products.descending]
+file = 'Descending\Preference_PS_processing\geocoding\Preference_PS_55_0.shp'
+find = ['Descending/Preference_PS_processing/**/Preference*_PS_55_0.shp',
+        'Descending/Preference_PS_processing/**/*_PS_55_0.shp']
+kind = "los"
+geometry = "descending"
+method = "SARscape PS (55% threshold)"
+label = "Descending LOS (PS)"
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )\\bdescending|\\bdsc\\b|\\bdesc\\b"
+elevation_field = "Z"
+
+[products.vertical]
+file = 'Combined Shape\combinedPS_decomposed_vertical.shp'
+find = ['Combined Shape/**/*PS*decomposed_vertical.shp', 'Combined Shape/**/*decomposed_vertical*.shp']
+kind = "vertical"
+method = "SARscape PS, ascending + descending decomposition"
+label = "Vertical (ascending + descending PS decomposition)"
+elevation_field = "h"
+
+[products.east]
+file = 'Combined Shape\combinedPS_decomposed_east.shp'
+find = ['Combined Shape/**/*PS*decomposed_east.shp', 'Combined Shape/**/*decomposed_east*.shp']
+kind = "east"
+method = "SARscape PS, ascending + descending decomposition"
+label = "East-west (ascending + descending PS decomposition)"
+elevation_field = "h"
+
+# Open-source results of this site (HyP3 + MintPy, opensource\README.md), shown once produced:
+[products.os_ascending]
+spoken = "open-source ascending"
+file = 'G:\InSAR\MultisiteAgenticAI\work\cancano\hyp3\opensource\points\hyp3_no\os_native_ascending.gpkg'
+kind = "los"
+geometry = "ascending"
+method = "ASF HyP3 + MintPy"
+label = "Ascending LOS (open source, HyP3 + MintPy)"
+words = "open[- ]source ascending|hyp3 ascending|mintpy ascending"
+elevation_field = "Z"
+optional = true
+
+[products.os_descending]
+spoken = "open-source descending"
+file = 'G:\InSAR\MultisiteAgenticAI\work\cancano\hyp3\opensource\points\hyp3_no\os_native_descending.gpkg'
+kind = "los"
+geometry = "descending"
+method = "ASF HyP3 + MintPy"
+label = "Descending LOS (open source, HyP3 + MintPy)"
+words = "open[- ]source descending|hyp3 descending|mintpy descending"
+elevation_field = "Z"
+optional = true
+
+[site]
+name = "Cancano II and San Giacomo dams (Italy)"
+description = "the San Giacomo and Cancano II dams and reservoirs on the upper Adda River (Valdidentro, Lombardy, Italian Alps)"
+reference_name = "the Cancano II dam"
+reference_slug = "cancano_ii_dam"
+reference_lon = 10.3192
+reference_lat = 46.5163
+metric_crs = "EPSG:32632"        # UTM 32N
+reference_radius_m = 250
+
+[screening]
+# The PS products have 150,000-185,000 points. Neighbour statistics use the 64 nearest neighbours within
+# neighbour_radius_m (Kali Gandaki: every neighbour), which keeps memory bounded. 0 = every neighbour.
+max_neighbours = 64
+
+[zones]
+group = "dams"                   # double differences: each dam against the median of both dams
+min_points = 5
+
+[web]
+datasets = ["ascending", "descending", "vertical", "east", "os_ascending", "os_descending"]

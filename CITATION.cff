@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "MultisiteAgenticAI: guarded LLM agent for InSAR screening of dams, bridges and hydropower at several case sites"
+version: 2.0.0
+date-released: 2026-12-04
+license: MIT
+authors:
+  - family-names: Neupane
+    given-names: Bashudev
+    affiliation: University of Rome Tor Vergata
+keywords: [InSAR, Sentinel-1, PS-InSAR, SBAS, dams, bridges, hydropower, LangGraph, Model Context Protocol, agentic AI]

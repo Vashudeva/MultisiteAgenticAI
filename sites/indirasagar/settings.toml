@@ -1,0 +1,83 @@
+# Indira Sagar dam, Jagmurti bridge and power station (Narmada River, Madhya Pradesh, India)
+# SARscape processing of ONE geometry: descending track 63 (PS, SBAS and E-SBAS)
+# ---------------------------------------------------------------------------------------------
+# data_root is read-only. 'file' is the expected location (as in the PhD folders); if it is not there,
+# the first matching 'find' pattern is used. Check with 'msai indirasagar check' / 'discover'.
+
+[paths]
+data_root = 'G:\InSAR\IndiraSagar'
+work_root = 'work\indirasagar'          # relative to MSAI_ROOT
+sites = 'sites.geojson'
+
+[products.ps]
+spoken = "PS (persistent scatterers)"
+file = 'PS points\PS\preference_PS_65_0.shp'
+find = ['**/preference_PS_65_0.shp', '**/*PS_processing/geocoding/*_PS_65_0.shp', '**/*_PS_6?_0.shp']
+kind = "los"
+geometry = "descending"
+method = "SARscape PS (65% threshold)"
+label = "Descending LOS, PS (track 63)"
+words = "\\bps\\b(?![-/ ]?ds)|persistent scatter\\w*"
+elevation_field = "Z"
+
+[products.esbas]
+spoken = "E-SBAS"
+file = 'PS points\SBAS\2_ESBAS_processing\geocoding\2_PS_DS_65_0.shp'
+find = ['**/2_ESBAS_processing/geocoding/2_PS_DS_65_0.shp', '**/2_ESBAS_processing/geocoding/2_PS_DS_*_0.shp']
+kind = "los"
+geometry = "descending"
+method = "SARscape E-SBAS (PS + DS, 65% threshold)"
+label = "Descending LOS, E-SBAS (track 63)"
+words = "\\be-?sbas\\b|enhanced sbas|\\bps[-/ ]?ds\\b"
+elevation_field = "Z"
+
+[products.sbas]
+spoken = "SBAS"
+file = 'PS points\SBAS\1_sbas_processing\geocoding\vector\G_v8d0_h10d0_c0d6_0.shp'
+find = ['**/1_sbas_processing/geocoding/vector/G_v*_0.shp', '**/1_sbas_processing/**/G_v*.shp']
+kind = "los"
+geometry = "descending"
+method = "SARscape SBAS (vector export)"
+label = "Descending LOS, SBAS (track 63)"
+words = "(?<![e-])\\bsbas\\b|small[- ]baseline"
+elevation_field = "DEM"
+
+# A cleaned E-SBAS layer from QGIS (coherence >= 0.70, MuSigma >= 2, outliers removed) can be added
+# the same way, e.g.
+# [products.esbas_clean]
+# file = 'Qgis\ESBAS\ESBAS_LOS_FINAL_CLEAN.shp'
+# kind = "los"
+# geometry = "descending"
+# label = "Descending LOS, E-SBAS filtered (coherence >= 0.70, MuSigma >= 2)"
+# words = "filtered e-?sbas|clean\\w* e-?sbas"
+# optional = true
+
+# Open-source result of this site (one geometry: 'points' step of opensource\README.md):
+[products.os_descending]
+spoken = "open-source (HyP3 + MintPy)"
+file = 'G:\InSAR\MultisiteAgenticAI\work\indirasagar\hyp3\opensource\points\hyp3_no\os_points_descending_tcoh0.7.gpkg'
+kind = "los"
+geometry = "descending"
+method = "ASF HyP3 + MintPy"
+label = "Descending LOS (open source, HyP3 + MintPy)"
+words = "open[- ]source|hyp3|mintpy"
+elevation_field = "height"
+coherence_field = "tcoh"
+optional = true
+
+[site]
+name = "Indira Sagar dam and Jagmurti bridge (India)"
+description = "the Indira Sagar dam, the Jagmurti bridge and the power station on the Narmada River (Madhya Pradesh, India); one viewing geometry (descending)"
+reference_name = "the Indira Sagar dam wall"
+reference_slug = "dam_wall"
+reference_lon = 76.4715
+reference_lat = 22.2844
+metric_crs = "EPSG:32643"        # UTM 43N
+reference_radius_m = 300
+
+[zones]
+group = "bridge"                 # double differences of bridge zones Z1-Z5
+min_points = 3
+
+[web]
+datasets = ["ps", "esbas", "sbas", "os_descending"]

@@ -1,0 +1,583 @@
+{
+ "type": "FeatureCollection",
+ "name": "sites",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+  }
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "zone A",
+    "label": "Gated spillway",
+    "kind": "zone",
+    "group": "headworks",
+    "aliases": [
+     "zone a",
+     "gated spillway",
+     "spillway"
+    ],
+    "area_m2": 11761,
+    "note": "Headworks zone digitised for the manuscript (Fig. 3)."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5806839,
+       27.9804648
+      ],
+      [
+       83.580799,
+       27.9791497
+      ],
+      [
+       83.5807857,
+       27.9789793
+      ],
+      [
+       83.5803232,
+       27.979108
+      ],
+      [
+       83.5799356,
+       27.9791869
+      ],
+      [
+       83.579845,
+       27.9802223
+      ],
+      [
+       83.5806839,
+       27.9804648
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "zone B",
+    "label": "Intake and settling basins",
+    "kind": "zone",
+    "group": "headworks",
+    "aliases": [
+     "zone b",
+     "intake and settling basins",
+     "settling basins",
+     "settling basin",
+     "intake",
+     "desander"
+    ],
+    "area_m2": 23780,
+    "note": "Headworks zone digitised for the manuscript (Fig. 3)."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5807857,
+       27.9789793
+      ],
+      [
+       83.5810267,
+       27.978803
+      ],
+      [
+       83.5812776,
+       27.9785148
+      ],
+      [
+       83.5811852,
+       27.9782811
+      ],
+      [
+       83.5810101,
+       27.9780262
+      ],
+      [
+       83.5804651,
+       27.9778093
+      ],
+      [
+       83.5798818,
+       27.9775468
+      ],
+      [
+       83.5793726,
+       27.9774036
+      ],
+      [
+       83.5791626,
+       27.9777095
+      ],
+      [
+       83.5791136,
+       27.9782691
+      ],
+      [
+       83.5797978,
+       27.9786673
+      ],
+      [
+       83.5803232,
+       27.979108
+      ],
+      [
+       83.5807857,
+       27.9789793
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "zone C",
+    "label": "Engineered back slope",
+    "kind": "zone",
+    "group": "headworks",
+    "aliases": [
+     "zone c",
+     "engineered back slope",
+     "back slope",
+     "cut slope"
+    ],
+    "area_m2": 32213,
+    "note": "Headworks zone digitised for the manuscript (Fig. 3)."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5823243,
+       27.9781552
+      ],
+      [
+       83.5825754,
+       27.9772185
+      ],
+      [
+       83.5824016,
+       27.9769495
+      ],
+      [
+       83.5817751,
+       27.9766973
+      ],
+      [
+       83.5810389,
+       27.9767316
+      ],
+      [
+       83.5803245,
+       27.9768383
+      ],
+      [
+       83.5798972,
+       27.9772098
+      ],
+      [
+       83.5798818,
+       27.9775468
+      ],
+      [
+       83.5804651,
+       27.9778093
+      ],
+      [
+       83.5810101,
+       27.9780262
+      ],
+      [
+       83.5813168,
+       27.9780671
+      ],
+      [
+       83.5823243,
+       27.9781552
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "zone D",
+    "label": "Upstream left-bank rim",
+    "kind": "zone",
+    "group": "headworks",
+    "aliases": [
+     "zone d",
+     "upstream left-bank rim",
+     "upstream left bank rim",
+     "upstream rim"
+    ],
+    "area_m2": 6793,
+    "note": "Headworks zone digitised for the manuscript (Fig. 3)."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5823008,
+       27.9787452
+      ],
+      [
+       83.5823522,
+       27.9781576
+      ],
+      [
+       83.5813168,
+       27.9780671
+      ],
+      [
+       83.5811852,
+       27.9782811
+      ],
+      [
+       83.5812776,
+       27.9785148
+      ],
+      [
+       83.5814892,
+       27.9786743
+      ],
+      [
+       83.5823008,
+       27.9787452
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "zone E",
+    "label": "Downstream left bank",
+    "kind": "zone",
+    "group": "headworks",
+    "aliases": [
+     "zone e",
+     "downstream left bank"
+    ],
+    "area_m2": 5622,
+    "note": "Headworks zone digitised for the manuscript (Fig. 3)."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5798817,
+       27.9798025
+      ],
+      [
+       83.5799356,
+       27.9791869
+      ],
+      [
+       83.5803232,
+       27.979108
+      ],
+      [
+       83.5797978,
+       27.9786673
+      ],
+      [
+       83.5794144,
+       27.9788594
+      ],
+      [
+       83.5795417,
+       27.97966
+      ],
+      [
+       83.5798817,
+       27.9798025
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "zone F",
+    "label": "Southern platform",
+    "kind": "zone",
+    "group": "headworks",
+    "aliases": [
+     "zone f",
+     "southern platform"
+    ],
+    "area_m2": 7964,
+    "note": "Headworks zone digitised for the manuscript (Fig. 3)."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5798818,
+       27.9775468
+      ],
+      [
+       83.5798972,
+       27.9772098
+      ],
+      [
+       83.5803245,
+       27.9768383
+      ],
+      [
+       83.5799791,
+       27.9765967
+      ],
+      [
+       83.5792557,
+       27.9766462
+      ],
+      [
+       83.5791626,
+       27.9777095
+      ],
+      [
+       83.5793726,
+       27.9774036
+      ],
+      [
+       83.5798818,
+       27.9775468
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "headworks",
+    "label": "Kali Gandaki A headworks (zones A-F)",
+    "kind": "asset",
+    "group": "",
+    "aliases": [
+     "headworks",
+     "head works",
+     "kali gandaki a headworks",
+     "dam site",
+     "the dam"
+    ],
+    "note": "Union of zones A-F."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       83.5791626,
+       27.9777095
+      ],
+      [
+       83.5791136,
+       27.9782691
+      ],
+      [
+       83.5797978,
+       27.9786673
+      ],
+      [
+       83.5794144,
+       27.9788594
+      ],
+      [
+       83.5795417,
+       27.97966
+      ],
+      [
+       83.5798817,
+       27.9798025
+      ],
+      [
+       83.579845,
+       27.9802223
+      ],
+      [
+       83.5806839,
+       27.9804648
+      ],
+      [
+       83.580799,
+       27.9791497
+      ],
+      [
+       83.5807857,
+       27.9789793
+      ],
+      [
+       83.5810267,
+       27.978803
+      ],
+      [
+       83.5812776,
+       27.9785148
+      ],
+      [
+       83.5814892,
+       27.9786743
+      ],
+      [
+       83.5823008,
+       27.9787452
+      ],
+      [
+       83.5823522,
+       27.9781576
+      ],
+      [
+       83.5823243,
+       27.9781552
+      ],
+      [
+       83.5825754,
+       27.9772185
+      ],
+      [
+       83.5824016,
+       27.9769495
+      ],
+      [
+       83.5817751,
+       27.9766973
+      ],
+      [
+       83.5810389,
+       27.9767316
+      ],
+      [
+       83.5803245,
+       27.9768383
+      ],
+      [
+       83.5799791,
+       27.9765967
+      ],
+      [
+       83.5792557,
+       27.9766462
+      ],
+      [
+       83.5791626,
+       27.9777095
+      ]
+     ],
+     [
+      [
+       83.5813168,
+       27.9780671
+      ],
+      [
+       83.5811852,
+       27.9782811
+      ],
+      [
+       83.5810101,
+       27.9780262
+      ],
+      [
+       83.5813168,
+       27.9780671
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "upstream reach",
+    "label": "Reservoir and slopes upstream of the dam",
+    "kind": "sector",
+    "group": "",
+    "aliases": [
+     "upstream",
+     "reservoir"
+    ],
+    "note": "Not digitised yet: draw this polygon in QGIS and save the layer back to this file."
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "tunnel side",
+    "label": "Valley side crossed by the headrace tunnel",
+    "kind": "sector",
+    "group": "",
+    "aliases": [
+     "tunnel side",
+     "headrace tunnel",
+     "tunnel"
+    ],
+    "note": "Not digitised yet: draw this polygon in QGIS and save the layer back to this file."
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "opposite bank",
+    "label": "Valley side opposite the tunnel",
+    "kind": "sector",
+    "group": "",
+    "aliases": [
+     "opposite bank",
+     "opposite side"
+    ],
+    "note": "Not digitised yet: draw this polygon in QGIS and save the layer back to this file."
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "downstream reach",
+    "label": "River reach below the dam down to the tailrace",
+    "kind": "sector",
+    "group": "",
+    "aliases": [
+     "downstream"
+    ],
+    "note": "Not digitised yet: draw this polygon in QGIS and save the layer back to this file."
+   },
+   "geometry": null
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "powerhouse",
+    "label": "Powerhouse and tailrace area",
+    "kind": "sector",
+    "group": "",
+    "aliases": [
+     "powerhouse",
+     "power house",
+     "tailrace"
+    ],
+    "note": "Not digitised yet: draw this polygon in QGIS and save the layer back to this file."
+   },
+   "geometry": null
+  }
+ ]
+}
