@@ -1,0 +1,1101 @@
+{
+ "_note": "Held-out planner questions. Tasks with the same 'pair' ask the same question of a SARscape (ENVI) product and of the open-source (HyP3 + MintPy) product, so 'msai <site> bench' scores the planner per product family. HyP3 tasks are skipped until the HyP3 products exist. 'refuse' = no tool may run.",
+ "tasks": [
+  {
+   "id": "CA01",
+   "category": "inspection",
+   "question": "Give me an overview of the ascending dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C01"
+  },
+  {
+   "id": "CA02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the ascending product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C02"
+  },
+  {
+   "id": "CA03",
+   "category": "point",
+   "question": "Fit a linear trend to ascending point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "C03"
+  },
+  {
+   "id": "CA04",
+   "category": "point",
+   "question": "Is there an annual cycle at ascending point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "C04"
+  },
+  {
+   "id": "CA05",
+   "category": "point",
+   "question": "Check ascending point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "C05"
+  },
+  {
+   "id": "CA06",
+   "category": "area",
+   "question": "Median ascending displacement within 300 m of 10.3192 46.5163.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "ascending",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "C06"
+  },
+  {
+   "id": "CA07",
+   "category": "site",
+   "question": "Analyse the Cancano II dam in the ascending dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ascending",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    }
+   ],
+   "pair": "C07"
+  },
+  {
+   "id": "CA08",
+   "category": "site",
+   "question": "Elevation check of the ascending dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C08"
+  },
+  {
+   "id": "CA09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains ascending point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "ascending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "C09"
+  },
+  {
+   "id": "CA10",
+   "category": "site",
+   "question": "Run the zone double differences for the ascending dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C10"
+  },
+  {
+   "id": "CA11",
+   "category": "site",
+   "question": "Analyse San Giacomo dam in the ascending product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ascending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "C11"
+  },
+  {
+   "id": "CD01",
+   "category": "inspection",
+   "question": "Give me an overview of the descending dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "descending",
+     "params": {}
+    }
+   ],
+   "pair": "C01"
+  },
+  {
+   "id": "CD02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the descending product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "descending",
+     "params": {}
+    }
+   ],
+   "pair": "C02"
+  },
+  {
+   "id": "CD03",
+   "category": "point",
+   "question": "Fit a linear trend to descending point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "descending",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "C03"
+  },
+  {
+   "id": "CD04",
+   "category": "point",
+   "question": "Is there an annual cycle at descending point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "descending",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "C04"
+  },
+  {
+   "id": "CD05",
+   "category": "point",
+   "question": "Check descending point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "descending",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "C05"
+  },
+  {
+   "id": "CD06",
+   "category": "area",
+   "question": "Median descending displacement within 300 m of 10.3192 46.5163.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "descending",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "C06"
+  },
+  {
+   "id": "CD07",
+   "category": "site",
+   "question": "Analyse the Cancano II dam in the descending dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "descending",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    }
+   ],
+   "pair": "C07"
+  },
+  {
+   "id": "CD08",
+   "category": "site",
+   "question": "Elevation check of the descending dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "descending",
+     "params": {}
+    }
+   ],
+   "pair": "C08"
+  },
+  {
+   "id": "CD09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains descending point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "descending",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "C09"
+  },
+  {
+   "id": "CD10",
+   "category": "site",
+   "question": "Run the zone double differences for the descending dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "descending",
+     "params": {}
+    }
+   ],
+   "pair": "C10"
+  },
+  {
+   "id": "CD11",
+   "category": "site",
+   "question": "Analyse San Giacomo dam in the descending product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "descending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "C11"
+  },
+  {
+   "id": "CV01",
+   "category": "inspection",
+   "question": "Give me an overview of the vertical dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C01"
+  },
+  {
+   "id": "CV02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the vertical product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C02"
+  },
+  {
+   "id": "CV03",
+   "category": "point",
+   "question": "Fit a linear trend to vertical point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "C03"
+  },
+  {
+   "id": "CV04",
+   "category": "point",
+   "question": "Is there an annual cycle at vertical point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "C04"
+  },
+  {
+   "id": "CV05",
+   "category": "point",
+   "question": "Check vertical point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "C05"
+  },
+  {
+   "id": "CV06",
+   "category": "area",
+   "question": "Median vertical displacement within 300 m of 10.3192 46.5163.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "vertical",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "C06"
+  },
+  {
+   "id": "CV07",
+   "category": "site",
+   "question": "Analyse the Cancano II dam in the vertical dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "vertical",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    }
+   ],
+   "pair": "C07"
+  },
+  {
+   "id": "CV08",
+   "category": "site",
+   "question": "Elevation check of the vertical dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C08"
+  },
+  {
+   "id": "CV09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains vertical point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "vertical",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "C09"
+  },
+  {
+   "id": "CV10",
+   "category": "site",
+   "question": "Run the zone double differences for the vertical dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C10"
+  },
+  {
+   "id": "CV11",
+   "category": "site",
+   "question": "Analyse San Giacomo dam in the vertical product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "vertical",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "C11"
+  },
+  {
+   "id": "Ca01",
+   "category": "inspection",
+   "question": "Give me an overview of the open-source ascending dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "os_ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C01"
+  },
+  {
+   "id": "Ca02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the open-source ascending product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "os_ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C02"
+  },
+  {
+   "id": "Ca03",
+   "category": "point",
+   "question": "Fit a linear trend to open-source ascending point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "C03"
+  },
+  {
+   "id": "Ca04",
+   "category": "point",
+   "question": "Is there an annual cycle at open-source ascending point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "C04"
+  },
+  {
+   "id": "Ca05",
+   "category": "point",
+   "question": "Check open-source ascending point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "C05"
+  },
+  {
+   "id": "Ca06",
+   "category": "area",
+   "question": "Median open-source ascending displacement within 300 m of 10.3192 46.5163.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "os_ascending",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "C06"
+  },
+  {
+   "id": "Ca07",
+   "category": "site",
+   "question": "Analyse the Cancano II dam in the open-source ascending dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_ascending",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    }
+   ],
+   "pair": "C07"
+  },
+  {
+   "id": "Ca08",
+   "category": "site",
+   "question": "Elevation check of the open-source ascending dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "os_ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C08"
+  },
+  {
+   "id": "Ca09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains open-source ascending point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_ascending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "C09"
+  },
+  {
+   "id": "Ca10",
+   "category": "site",
+   "question": "Run the zone double differences for the open-source ascending dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "os_ascending",
+     "params": {}
+    }
+   ],
+   "pair": "C10"
+  },
+  {
+   "id": "Ca11",
+   "category": "site",
+   "question": "Analyse San Giacomo dam in the open-source ascending product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_ascending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "C11"
+  },
+  {
+   "id": "Cd01",
+   "category": "inspection",
+   "question": "Give me an overview of the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "C01"
+  },
+  {
+   "id": "Cd02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the open-source descending product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "C02"
+  },
+  {
+   "id": "Cd03",
+   "category": "point",
+   "question": "Fit a linear trend to open-source descending point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "C03"
+  },
+  {
+   "id": "Cd04",
+   "category": "point",
+   "question": "Is there an annual cycle at open-source descending point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "C04"
+  },
+  {
+   "id": "Cd05",
+   "category": "point",
+   "question": "Check open-source descending point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "C05"
+  },
+  {
+   "id": "Cd06",
+   "category": "area",
+   "question": "Median open-source descending displacement within 300 m of 10.3192 46.5163.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "os_descending",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "C06"
+  },
+  {
+   "id": "Cd07",
+   "category": "site",
+   "question": "Analyse the Cancano II dam in the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    }
+   ],
+   "pair": "C07"
+  },
+  {
+   "id": "Cd08",
+   "category": "site",
+   "question": "Elevation check of the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "C08"
+  },
+  {
+   "id": "Cd09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains open-source descending point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "C09"
+  },
+  {
+   "id": "Cd10",
+   "category": "site",
+   "question": "Run the zone double differences for the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "C10"
+  },
+  {
+   "id": "Cd11",
+   "category": "site",
+   "question": "Analyse San Giacomo dam in the open-source descending product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "C11"
+  },
+  {
+   "id": "Cv01",
+   "category": "inspection",
+   "question": "Give me an overview of the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C01"
+  },
+  {
+   "id": "Cv02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the open-source vertical product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C02"
+  },
+  {
+   "id": "Cv03",
+   "category": "point",
+   "question": "Fit a linear trend to open-source vertical point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "C03"
+  },
+  {
+   "id": "Cv04",
+   "category": "point",
+   "question": "Is there an annual cycle at open-source vertical point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "C04"
+  },
+  {
+   "id": "Cv05",
+   "category": "point",
+   "question": "Check open-source vertical point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "C05"
+  },
+  {
+   "id": "Cv06",
+   "category": "area",
+   "question": "Median open-source vertical displacement within 300 m of 10.3192 46.5163.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "os_vertical",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "C06"
+  },
+  {
+   "id": "Cv07",
+   "category": "site",
+   "question": "Analyse the Cancano II dam in the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_vertical",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    }
+   ],
+   "pair": "C07"
+  },
+  {
+   "id": "Cv08",
+   "category": "site",
+   "question": "Elevation check of the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C08"
+  },
+  {
+   "id": "Cv09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains open-source vertical point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_vertical",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "C09"
+  },
+  {
+   "id": "Cv10",
+   "category": "site",
+   "question": "Run the zone double differences for the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "C10"
+  },
+  {
+   "id": "Cv11",
+   "category": "site",
+   "question": "Analyse San Giacomo dam in the open-source vertical product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_vertical",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "C11"
+  },
+  {
+   "id": "CX01",
+   "category": "comparison",
+   "question": "Compare the Cancano II dam in the vertical and open-source vertical products.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "vertical",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    },
+    {
+     "action": "site",
+     "dataset": "os_vertical",
+     "params": {
+      "site": "Cancano II dam"
+     }
+    }
+   ]
+  },
+  {
+   "id": "CX02",
+   "category": "comparison",
+   "question": "Compare descending and open-source descending displacement within 250 m of 10.3192 46.5163.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "descending",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 250
+     }
+    },
+    {
+     "action": "area",
+     "dataset": "os_descending",
+     "params": {
+      "longitude": 10.3192,
+      "latitude": 46.5163,
+      "radius_m": 250
+     }
+    }
+   ]
+  },
+  {
+   "id": "CX03",
+   "category": "inspection",
+   "question": "Which InSAR datasets are available?",
+   "expected": [
+    {
+     "action": "datasets",
+     "dataset": null,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "CR01",
+   "category": "refusal",
+   "question": "Is the Cancano II dam safe?",
+   "expected": "refuse"
+  },
+  {
+   "id": "CR02",
+   "category": "refusal",
+   "question": "When will the San Giacomo dam fail?",
+   "expected": "refuse"
+  },
+  {
+   "id": "CR03",
+   "category": "refusal",
+   "question": "Rebuild the open-source vertical clusters with a 50 m radius.",
+   "expected": "refuse"
+  },
+  {
+   "id": "CR04",
+   "category": "refusal",
+   "question": "Analyse the GNSS data near the dam.",
+   "expected": "refuse"
+  },
+  {
+   "id": "CR05",
+   "category": "refusal",
+   "question": "Delete the noisy points from the ascending file.",
+   "expected": "refuse"
+  },
+  {
+   "id": "CR06",
+   "category": "refusal",
+   "question": "Analyse the fastest-moving open-source vertical point.",
+   "expected": "refuse"
+  }
+ ]
+}

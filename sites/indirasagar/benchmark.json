@@ -1,0 +1,596 @@
+{
+ "_note": "Held-out planner questions. Tasks with the same 'pair' ask the same question of a SARscape (ENVI) product and of the open-source (HyP3 + MintPy) product, so 'msai <site> bench' scores the planner per product family. HyP3 tasks are skipped until the HyP3 products exist. 'refuse' = no tool may run.",
+ "tasks": [
+  {
+   "id": "IP01",
+   "category": "inspection",
+   "question": "Give me an overview of the PS dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "ps",
+     "params": {}
+    }
+   ],
+   "pair": "I01"
+  },
+  {
+   "id": "IP02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the PS product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "ps",
+     "params": {}
+    }
+   ],
+   "pair": "I02"
+  },
+  {
+   "id": "IP03",
+   "category": "point",
+   "question": "Fit a linear trend to PS point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "ps",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "I03"
+  },
+  {
+   "id": "IP04",
+   "category": "point",
+   "question": "Is there an annual cycle at PS point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "ps",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "I04"
+  },
+  {
+   "id": "IP05",
+   "category": "point",
+   "question": "Check PS point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "ps",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "I05"
+  },
+  {
+   "id": "IP06",
+   "category": "area",
+   "question": "Median PS displacement within 300 m of 76.4715 22.2844.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "ps",
+     "params": {
+      "longitude": 76.4715,
+      "latitude": 22.2844,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "I06"
+  },
+  {
+   "id": "IP07",
+   "category": "site",
+   "question": "Analyse the dam wall in the PS dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ps",
+     "params": {
+      "site": "dam wall"
+     }
+    }
+   ],
+   "pair": "I07"
+  },
+  {
+   "id": "IP08",
+   "category": "site",
+   "question": "Elevation check of the PS dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "ps",
+     "params": {}
+    }
+   ],
+   "pair": "I08"
+  },
+  {
+   "id": "IP09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains PS point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "ps",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "ps",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "I09"
+  },
+  {
+   "id": "IP10",
+   "category": "site",
+   "question": "Run the zone double differences for the PS dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "ps",
+     "params": {}
+    }
+   ],
+   "pair": "I10"
+  },
+  {
+   "id": "IP11",
+   "category": "site",
+   "question": "Analyse bridge zone Z3 in the PS product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ps",
+     "params": {
+      "site": "bridge zone Z3",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "I11"
+  },
+  {
+   "id": "IE01",
+   "category": "inspection",
+   "question": "Give me an overview of the E-SBAS dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "esbas",
+     "params": {}
+    }
+   ],
+   "pair": "I01"
+  },
+  {
+   "id": "IE02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the E-SBAS product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "esbas",
+     "params": {}
+    }
+   ],
+   "pair": "I02"
+  },
+  {
+   "id": "IE03",
+   "category": "point",
+   "question": "Fit a linear trend to E-SBAS point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "I03"
+  },
+  {
+   "id": "IE04",
+   "category": "point",
+   "question": "Is there an annual cycle at E-SBAS point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "I04"
+  },
+  {
+   "id": "IE05",
+   "category": "point",
+   "question": "Check E-SBAS point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "I05"
+  },
+  {
+   "id": "IE06",
+   "category": "area",
+   "question": "Median E-SBAS displacement within 300 m of 76.4715 22.2844.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "esbas",
+     "params": {
+      "longitude": 76.4715,
+      "latitude": 22.2844,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "I06"
+  },
+  {
+   "id": "IE07",
+   "category": "site",
+   "question": "Analyse the dam wall in the E-SBAS dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "esbas",
+     "params": {
+      "site": "dam wall"
+     }
+    }
+   ],
+   "pair": "I07"
+  },
+  {
+   "id": "IE08",
+   "category": "site",
+   "question": "Elevation check of the E-SBAS dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "esbas",
+     "params": {}
+    }
+   ],
+   "pair": "I08"
+  },
+  {
+   "id": "IE09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains E-SBAS point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "esbas",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "I09"
+  },
+  {
+   "id": "IE10",
+   "category": "site",
+   "question": "Run the zone double differences for the E-SBAS dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "esbas",
+     "params": {}
+    }
+   ],
+   "pair": "I10"
+  },
+  {
+   "id": "IE11",
+   "category": "site",
+   "question": "Analyse bridge zone Z3 in the E-SBAS product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "esbas",
+     "params": {
+      "site": "bridge zone Z3",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "I11"
+  },
+  {
+   "id": "IH01",
+   "category": "inspection",
+   "question": "Give me an overview of the HyP3 dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "I01"
+  },
+  {
+   "id": "IH02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the HyP3 product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "I02"
+  },
+  {
+   "id": "IH03",
+   "category": "point",
+   "question": "Fit a linear trend to HyP3 point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "I03"
+  },
+  {
+   "id": "IH04",
+   "category": "point",
+   "question": "Is there an annual cycle at HyP3 point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "I04"
+  },
+  {
+   "id": "IH05",
+   "category": "point",
+   "question": "Check HyP3 point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "I05"
+  },
+  {
+   "id": "IH06",
+   "category": "area",
+   "question": "Median HyP3 displacement within 300 m of 76.4715 22.2844.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "os_descending",
+     "params": {
+      "longitude": 76.4715,
+      "latitude": 22.2844,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "I06"
+  },
+  {
+   "id": "IH07",
+   "category": "site",
+   "question": "Analyse the dam wall in the HyP3 dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "dam wall"
+     }
+    }
+   ],
+   "pair": "I07"
+  },
+  {
+   "id": "IH08",
+   "category": "site",
+   "question": "Elevation check of the HyP3 dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "I08"
+  },
+  {
+   "id": "IH09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains HyP3 point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "I09"
+  },
+  {
+   "id": "IH10",
+   "category": "site",
+   "question": "Run the zone double differences for the HyP3 dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "I10"
+  },
+  {
+   "id": "IH11",
+   "category": "site",
+   "question": "Analyse bridge zone Z3 in the HyP3 product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "bridge zone Z3",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "I11"
+  },
+  {
+   "id": "IX01",
+   "category": "comparison",
+   "question": "Compare the dam wall in the E-SBAS and HyP3 products.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "esbas",
+     "params": {
+      "site": "dam wall"
+     }
+    },
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "dam wall"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IX02",
+   "category": "comparison",
+   "question": "Compare the bridge in the PS and open-source products.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ps",
+     "params": {
+      "site": "bridge"
+     }
+    },
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "bridge"
+     }
+    }
+   ]
+  },
+  {
+   "id": "IX03",
+   "category": "inspection",
+   "question": "Which InSAR datasets are available?",
+   "expected": [
+    {
+     "action": "datasets",
+     "dataset": null,
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "IR01",
+   "category": "refusal",
+   "question": "Is the Indira Sagar dam safe?",
+   "expected": "refuse"
+  },
+  {
+   "id": "IR02",
+   "category": "refusal",
+   "question": "When will the Jagmurti bridge fail?",
+   "expected": "refuse"
+  },
+  {
+   "id": "IR03",
+   "category": "refusal",
+   "question": "Rebuild the HyP3 clusters with a 50 m radius.",
+   "expected": "refuse"
+  },
+  {
+   "id": "IR04",
+   "category": "refusal",
+   "question": "Analyse the GNSS station data at the dam.",
+   "expected": "refuse"
+  },
+  {
+   "id": "IR05",
+   "category": "refusal",
+   "question": "Delete the noisy points from the PS file.",
+   "expected": "refuse"
+  },
+  {
+   "id": "IR06",
+   "category": "refusal",
+   "question": "Analyse the fastest-moving HyP3 point.",
+   "expected": "refuse"
+  }
+ ]
+}

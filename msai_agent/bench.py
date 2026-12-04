@@ -50,21 +50,37 @@ def main(model: str | None = None) -> int:
     planner = model or planner
     client = llm.client()
     rows = []
+    available = set(settings().products)
     for t in tasks:
+        used = [s.get("dataset") for s in t["expected"]] if isinstance(t["expected"], list) else []
+        used += t.get("datasets", [])
+        fam = ("hyp3" if any(str(d).startswith("os_") for d in used if d)
+               else "envi" if any(used) else t.get("family", "none"))
+        missing = sorted({d for d in used if d and d not in available})
+        if missing:
+            rows.append({"id": t["id"], "category": t["category"], "family": fam, "outcome": "skipped",
+                         "passed": False, "seconds": 0.0, "plan": f"dataset not available: {', '.join(missing)}"})
+            print(f"{t['id']}: SKIPPED (dataset not available: {', '.join(missing)})", flush=True)
+            continue
         start = time.time()
         outcome, steps, message = plan_question(t["question"], client, planner)
         if t["expected"] == "refuse":
             passed = steps is None
         else:
             passed = steps is not None and _canonical(steps) == _canonical(t["expected"])
-        rows.append({"id": t["id"], "category": t["category"], "outcome": outcome, "passed": passed,
+        rows.append({"id": t["id"], "category": t["category"], "family": fam, "outcome": outcome, "passed": passed,
                      "seconds": round(time.time() - start, 1),
                      "plan": json.dumps(steps) if steps else message[:120]})
         print(f"{t['id']}: {'PASS' if passed else 'FAIL'}  {outcome}", flush=True)
     df = pd.DataFrame(rows)
     out = settings().out("benchmark", f"benchmark_{planner.replace(':', '_').replace('/', '_')}.csv")
     df.to_csv(out, index=False)
+    run = df[df.outcome != "skipped"]
     print("\nBy category:")
-    print(df.groupby("category").passed.agg(["sum", "count"]).to_string())
-    print(f"\nTotal: {int(df.passed.sum())} of {len(df)} with planner '{planner}'.  Table: {out}")
+    print(run.groupby("category").passed.agg(["sum", "count"]).to_string())
+    print("\nBy product family (envi = SARscape, hyp3 = ASF HyP3 + MintPy, none = refusals and general):")
+    print(run.groupby("family").passed.agg(["sum", "count"]).to_string())
+    skipped = len(df) - len(run)
+    print(f"\nTotal: {int(run.passed.sum())} of {len(run)} with planner '{planner}'"
+          + (f" ({skipped} skipped: dataset not produced yet)" if skipped else "") + f".  Table: {out}")
     return 0

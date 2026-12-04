@@ -11,6 +11,7 @@ sites = 'sites.geojson'                 # relative to this folder
 masks = 'masks.geojson'
 
 [products.ascending]
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )ascending|\\basc\\b"
 file = 'ASC\2_ESBAS_processing\geocoding\2_PS_DS_75_0.shp'
 kind = "los"
 geometry = "ascending"
@@ -20,6 +21,7 @@ elevation_field = "Z"
 expected_points = 20000
 
 [products.descending]
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )descending|\\bdsc\\b|\\bdesc\\b"
 file = 'DSC\2_ESBAS_processing\geocoding\2_PS_DS_75_0.shp'
 kind = "los"
 geometry = "descending"
@@ -29,6 +31,7 @@ elevation_field = "Z"
 expected_points = 18649
 
 [products.vertical]
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )vertical|up[- ]down"
 file = 'shape combination\S-BAS\ASC_DSC2_PS_DS_75_0_decomposed_vertical.shp'
 kind = "vertical"
 method = "SARscape E-SBAS, ascending + descending decomposition"
@@ -39,6 +42,7 @@ expected_points = 5645
 shift_deg = [-0.00016521, -0.00013480]   # see note below
 
 [products.east]
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )east[- ]west|(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )\\beast\\b|\\be-w\\b"
 file = 'shape combination\S-BAS\ASC_DSC2_PS_DS_75_0_decomposed_east.shp'
 kind = "east"
 method = "SARscape E-SBAS, ascending + descending decomposition"
@@ -52,17 +56,51 @@ shift_deg = [-0.00015071, -0.00014495]   # see note below
 # (its lon/lat fields). These shifts reproduce the manuscript. Set both to [0.0, 0.0] to use
 # SARscape positions (open author decision; see the project notes).
 
-# Open-source (ASF HyP3 + MintPy) points already produced for Kali Gandaki can be shown as extra
-# datasets, read where they are (no re-processing). Uncomment after checking the file names:
-# [products.os_ascending]
-# file = 'G:\InSAR\Kaligandaki\Langgraph\opensource\points\hyp3_no\os_native_ascending.gpkg'
-# kind = "los"
-# geometry = "ascending"
-# method = "ASF HyP3 + MintPy"
-# label = "Ascending LOS (open source, HyP3 + MintPy)"
-# words = "open[- ]source ascending|hyp3 ascending|mintpy ascending"
-# elevation_field = "Z"
-# optional = true
+# Open-source (ASF HyP3 + MintPy) points already produced for Kali Gandaki (G:\InSAR\Kaligandaki\Langgraph),
+# read where they are (no re-processing). 'optional': a missing file is skipped, never an error.
+# Used by 'msai kaligandaki compare' (ENVI vs HyP3) and shown on the page.
+[products.os_ascending]
+spoken = "open-source ascending"
+file = 'G:\InSAR\Kaligandaki\Langgraph\opensource\points\hyp3_no\os_native_ascending.gpkg'
+kind = "los"
+geometry = "ascending"
+method = "ASF HyP3 + MintPy"
+label = "Ascending LOS (open source, HyP3 + MintPy)"
+words = "open[- ]source ascending|hyp3 ascending|mintpy ascending"
+elevation_field = "Z"
+optional = true
+
+[products.os_descending]
+spoken = "open-source descending"
+file = 'G:\InSAR\Kaligandaki\Langgraph\opensource\points\hyp3_no\os_native_descending.gpkg'
+kind = "los"
+geometry = "descending"
+method = "ASF HyP3 + MintPy"
+label = "Descending LOS (open source, HyP3 + MintPy)"
+words = "open[- ]source descending|hyp3 descending|mintpy descending"
+elevation_field = "Z"
+optional = true
+
+[products.os_vertical]
+spoken = "open-source vertical"
+file = 'G:\InSAR\Kaligandaki\Langgraph\opensource\points\hyp3_no\os_native_vertical.gpkg'
+kind = "vertical"
+method = "ASF HyP3 + MintPy"
+label = "Vertical (open source, HyP3 + MintPy decomposition)"
+mask = "settling_basin_water_surface"      # same water-surface mask as the SARscape vertical product
+words = "open[- ]source vertical|hyp3 vertical|mintpy vertical"
+elevation_field = "h"
+optional = true
+
+[products.os_east]
+spoken = "open-source east"
+file = 'G:\InSAR\Kaligandaki\Langgraph\opensource\points\hyp3_no\os_native_east.gpkg'
+kind = "east"
+method = "ASF HyP3 + MintPy"
+label = "East-west (open source, HyP3 + MintPy decomposition)"
+words = "open[- ]source east[- ]west|open[- ]source east|hyp3 east[- ]west|hyp3 east|mintpy east"
+elevation_field = "h"
+optional = true
 
 [site]
 name = "Kali Gandaki A (Nepal)"
@@ -90,4 +128,4 @@ examples = [
 ]
 
 [web]
-datasets = ["vertical", "east", "ascending", "descending"]   # order on the page
+datasets = ["vertical", "east", "ascending", "descending", "os_vertical", "os_east", "os_ascending", "os_descending"]   # order on the page

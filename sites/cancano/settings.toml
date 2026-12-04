@@ -36,6 +36,7 @@ words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )\\bdescending|\
 elevation_field = "Z"
 
 [products.vertical]
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )vertical|up[- ]down"
 file = 'Combined Shape\combinedPS_decomposed_vertical.shp'
 find = ['Combined Shape/**/*PS*decomposed_vertical.shp', 'Combined Shape/**/*decomposed_vertical*.shp']
 kind = "vertical"
@@ -44,6 +45,7 @@ label = "Vertical (ascending + descending PS decomposition)"
 elevation_field = "h"
 
 [products.east]
+words = "(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )east[- ]west|(?<!open-source )(?<!open source )(?<!hyp3 )(?<!mintpy )\\beast\\b|\\be-w\\b"
 file = 'Combined Shape\combinedPS_decomposed_east.shp'
 find = ['Combined Shape/**/*PS*decomposed_east.shp', 'Combined Shape/**/*decomposed_east*.shp']
 kind = "east"
@@ -74,6 +76,26 @@ words = "open[- ]source descending|hyp3 descending|mintpy descending"
 elevation_field = "Z"
 optional = true
 
+[products.os_vertical]
+spoken = "open-source vertical"
+file = 'G:\InSAR\MultisiteAgenticAI\work\cancano\hyp3\opensource\points\hyp3_no\os_native_vertical.gpkg'
+kind = "vertical"
+method = "ASF HyP3 + MintPy"
+label = "Vertical (open source, HyP3 + MintPy decomposition)"
+words = "open[- ]source vertical|hyp3 vertical|mintpy vertical"
+elevation_field = "h"
+optional = true
+
+[products.os_east]
+spoken = "open-source east"
+file = 'G:\InSAR\MultisiteAgenticAI\work\cancano\hyp3\opensource\points\hyp3_no\os_native_east.gpkg'
+kind = "east"
+method = "ASF HyP3 + MintPy"
+label = "East-west (open source, HyP3 + MintPy decomposition)"
+words = "open[- ]source east[- ]west|open[- ]source east|hyp3 east[- ]west|hyp3 east|mintpy east"
+elevation_field = "h"
+optional = true
+
 [site]
 name = "Cancano II and San Giacomo dams (Italy)"
 description = "the San Giacomo and Cancano II dams and reservoirs on the upper Adda River (Valdidentro, Lombardy, Italian Alps)"
@@ -94,4 +116,4 @@ group = "dams"                   # double differences: each dam against the medi
 min_points = 5
 
 [web]
-datasets = ["ascending", "descending", "vertical", "east", "os_ascending", "os_descending"]
+datasets = ["ascending", "descending", "vertical", "east", "os_ascending", "os_descending", "os_vertical", "os_east"]

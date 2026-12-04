@@ -1,5 +1,5 @@
 {
- "_note": "Held-out questions for the planner. 'refuse' = no tool may run. Point IDs refer to the 5,645-point vertical product.",
+ "_note": "Held-out questions for the planner. 'refuse' = no tool may run. Point IDs refer to the 5,645-point vertical product. HyP3: tasks H* ask the same questions of the open-source (HyP3 + MintPy) products; they are skipped until those products are found.",
  "tasks": [
   {
    "id": "A01",
@@ -505,6 +505,382 @@
    "category": "refusal",
    "question": "Analyse the landslide near Mirmi village in the vertical product.",
    "expected": "refuse"
+  },
+  {
+   "id": "Hv01",
+   "category": "inspection",
+   "question": "Give me an overview of the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "H01"
+  },
+  {
+   "id": "Hv02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the open-source vertical product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "H02"
+  },
+  {
+   "id": "Hv03",
+   "category": "point",
+   "question": "Fit a linear trend to open-source vertical point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "H03"
+  },
+  {
+   "id": "Hv04",
+   "category": "point",
+   "question": "Is there an annual cycle at open-source vertical point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "H04"
+  },
+  {
+   "id": "Hv05",
+   "category": "point",
+   "question": "Check open-source vertical point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "H05"
+  },
+  {
+   "id": "Hv06",
+   "category": "area",
+   "question": "Median open-source vertical displacement within 300 m of 83.58004 27.97792.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "os_vertical",
+     "params": {
+      "longitude": 83.58004,
+      "latitude": 27.97792,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "H06"
+  },
+  {
+   "id": "Hv07",
+   "category": "site",
+   "question": "Analyse the headworks in the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_vertical",
+     "params": {
+      "site": "headworks"
+     }
+    }
+   ],
+   "pair": "H07"
+  },
+  {
+   "id": "Hv08",
+   "category": "site",
+   "question": "Elevation check of the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "H08"
+  },
+  {
+   "id": "Hv09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains open-source vertical point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_vertical",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "H09"
+  },
+  {
+   "id": "Hv10",
+   "category": "site",
+   "question": "Run the zone double differences for the open-source vertical dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "os_vertical",
+     "params": {}
+    }
+   ],
+   "pair": "H10"
+  },
+  {
+   "id": "Hv11",
+   "category": "site",
+   "question": "Analyse zone D in the open-source vertical product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_vertical",
+     "params": {
+      "site": "zone D",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "H11"
+  },
+  {
+   "id": "Hd01",
+   "category": "inspection",
+   "question": "Give me an overview of the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "inspect",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "H01"
+  },
+  {
+   "id": "Hd02",
+   "category": "inspection",
+   "question": "Show the candidate clusters of the open-source descending product.",
+   "expected": [
+    {
+     "action": "clusters",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "H02"
+  },
+  {
+   "id": "Hd03",
+   "category": "point",
+   "question": "Fit a linear trend to open-source descending point 40.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 40
+     }
+    }
+   ],
+   "pair": "H03"
+  },
+  {
+   "id": "Hd04",
+   "category": "point",
+   "question": "Is there an annual cycle at open-source descending point 75?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 75
+     }
+    }
+   ],
+   "pair": "H04"
+  },
+  {
+   "id": "Hd05",
+   "category": "point",
+   "question": "Check open-source descending point 90 for a change in trend.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 90
+     }
+    }
+   ],
+   "pair": "H05"
+  },
+  {
+   "id": "Hd06",
+   "category": "area",
+   "question": "Median open-source descending displacement within 300 m of 83.58004 27.97792.",
+   "expected": [
+    {
+     "action": "area",
+     "dataset": "os_descending",
+     "params": {
+      "longitude": 83.58004,
+      "latitude": 27.97792,
+      "radius_m": 300
+     }
+    }
+   ],
+   "pair": "H06"
+  },
+  {
+   "id": "Hd07",
+   "category": "site",
+   "question": "Analyse the headworks in the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "headworks"
+     }
+    }
+   ],
+   "pair": "H07"
+  },
+  {
+   "id": "Hd08",
+   "category": "site",
+   "question": "Elevation check of the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "elevation_check",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "H08"
+  },
+  {
+   "id": "Hd09",
+   "category": "multi-step",
+   "question": "Find the cluster that contains open-source descending point 36 and show its displacement history.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 36
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "H09"
+  },
+  {
+   "id": "Hd10",
+   "category": "site",
+   "question": "Run the zone double differences for the open-source descending dataset.",
+   "expected": [
+    {
+     "action": "zones",
+     "dataset": "os_descending",
+     "params": {}
+    }
+   ],
+   "pair": "H10"
+  },
+  {
+   "id": "Hd11",
+   "category": "site",
+   "question": "Analyse zone D in the open-source descending product after the elevation adjustment.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "zone D",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "H11"
+  },
+  {
+   "id": "HX01",
+   "category": "comparison",
+   "question": "Compare zone D in the vertical and open-source vertical products.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "vertical",
+     "params": {
+      "site": "zone D"
+     }
+    },
+    {
+     "action": "site",
+     "dataset": "os_vertical",
+     "params": {
+      "site": "zone D"
+     }
+    }
+   ]
+  },
+  {
+   "id": "HX02",
+   "category": "comparison",
+   "question": "Compare the headworks in the descending and HyP3 descending datasets.",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "descending",
+     "params": {
+      "site": "headworks"
+     }
+    },
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "headworks"
+     }
+    }
+   ]
   }
  ]
 }

@@ -101,14 +101,36 @@ def scope(question: str) -> str | None:
 
 def datasets_in(question: str) -> list[str]:
     low = question.lower()
-    keys = list(settings().products)
+    # "all datasets" / "both geometries" mean the SARscape (ENVI) products unless the question names the
+    # open-source (HyP3 + MintPy) ones, so that adding HyP3 products does not change these answers.
+    family_ok = _family_filter(low)
+    keys = [k for k, p in settings().products.items() if family_ok(k, p)]
     if re.search(ALL_WORDS, low):
         return keys
     found = [k for k, pat in dataset_words().items() if re.search(pat, low)]
     if re.search(BOTH_LOS, low):
-        los = [k for k, p in settings().products.items() if p.is_los and p.geometry in ("ascending", "descending")]
+        los = [k for k, p in settings().products.items()
+               if p.is_los and p.geometry in ("ascending", "descending") and family_ok(k, p)]
         found += [k for k in los if k not in found]
     return found
+
+
+OPEN_SOURCE_WORDS = r"open[- ]source|\bhyp3\b|\bmintpy\b|\basf\b"
+
+
+def _is_open_source(key: str, p) -> bool:
+    return key.startswith("os_") or "hyp3" in (p.method or "").lower()
+
+
+def _family_filter(low: str):
+    """Which products 'all' / 'both' refer to: SARscape by default, HyP3 if named, both if both are named."""
+    wants_os = bool(re.search(OPEN_SOURCE_WORDS, low))
+    wants_envi = bool(re.search(r"\bsarscape\b|\benvi\b", low))
+    if wants_os and wants_envi:
+        return lambda k, p: True
+    if wants_os:
+        return lambda k, p: _is_open_source(k, p)
+    return lambda k, p: not _is_open_source(k, p)
 
 
 def ids_in(question: str, word: str) -> list[int]:

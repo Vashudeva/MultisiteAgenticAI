@@ -11,6 +11,8 @@
     msai <site> chat                           interactive agent
     msai <site> plan "question"                show the guarded plan only
     msai <site> bench [--model M]              planner benchmark (sites/<site>/benchmark.json)
+    msai <site> compare [--radius 30]          ENVI (SARscape) vs HyP3 products: same agent tools on both
+    msai compare-all                           ENVI vs HyP3 tables of all sites in one folder
     msai <site> export                         GeoPackage of screening results for QGIS
     msai <site> web-check                      test the website connection for this site
     msai <site> web-publish                    upload this site's map layers now
@@ -167,6 +169,16 @@ def cmd_bench(a):
     sys.exit(main(a.model))
 
 
+def cmd_compare(a):
+    from .compare import main
+    sys.exit(main(a.radius, a.pairs))
+
+
+def cmd_compare_all(_):
+    from .compare import collect_all
+    sys.exit(collect_all())
+
+
 def cmd_export(_):
     import geopandas as gpd
     from .screening import tables
@@ -271,6 +283,11 @@ def main(argv=None):
     bn = sub.add_parser("bench")
     bn.add_argument("--model")
     bn.set_defaults(func=cmd_bench)
+    cp = sub.add_parser("compare")
+    cp.add_argument("--radius", type=float, default=30.0, help="match radius between ENVI and HyP3 points (m)")
+    cp.add_argument("--pairs", help="e.g. ps:os_descending,esbas:os_descending (default: [compare] or automatic)")
+    cp.set_defaults(func=cmd_compare)
+    sub.add_parser("compare-all").set_defaults(func=cmd_compare_all)
     sub.add_parser("export").set_defaults(func=cmd_export)
     sub.add_parser("web").set_defaults(func=cmd_web)
     sub.add_parser("web-worker").set_defaults(func=cmd_web_worker)

@@ -150,6 +150,9 @@ that stops, pulls new commits from GitHub every 5 minutes and restarts when code
 
 `opensource\README.md` (new-site with only the named folders, Earthdata token, dry run, HyP3, MintPy, report).
 
+**All steps in order, for all three sites, including the ENVI vs HyP3 comparison (`msai <site> compare`,
+`msai compare-all`) and the planner benchmark per product family: [`HYP3_ALL_SITES_RUNBOOK.md`](HYP3_ALL_SITES_RUNBOOK.md).**
+
 ---
 
 ## Points to check before using the results
