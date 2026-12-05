@@ -452,6 +452,22 @@ def mintpy_template(cfg: Config, key: str, variant: str, overrides: dict | None 
     return path
 
 
+def _inversion_complete(work: Path) -> bool:
+    """True only if a previous network inversion finished: an interrupted run leaves an empty
+    timeseries.h5 and an all-zero temporalCoherence.h5, which must not be reused."""
+    ts, tc = work / "timeseries.h5", work / "temporalCoherence.h5"
+    if not (ts.is_file() and tc.is_file()):
+        return False
+    try:
+        import h5py
+        import numpy as np
+        with h5py.File(tc, "r") as f:
+            v = f["temporalCoherence"][:]
+        return bool(np.nanmax(v) > 0)
+    except Exception:
+        return False
+
+
 def run_mintpy(cfg: Config, key: str, variant: str) -> Path:
     from .util import done, mark
     work = cfg.hyp3_mintpy_dir(key)
@@ -466,8 +482,10 @@ def run_mintpy(cfg: Config, key: str, variant: str) -> Path:
     work.mkdir(parents=True, exist_ok=True)
     log = cfg.track_dir(key) / "logs" / f"mintpy_hyp3_{variant}.log"
     cmd = [sys.executable, "-m", "mintpy.cli.smallbaselineApp", str(tmpl), "--dir", str(work)]
-    if (work / "timeseries.h5").is_file():
+    if _inversion_complete(work):
         cmd += ["--start", "correct_LOD"]                # inversion done: only corrections for this variant
+    elif (work / "timeseries.h5").is_file():
+        print("  previous inversion incomplete (interrupted run?): running MintPy from the start")
     print(f"  MintPy {key}/{variant}: {len(pairs)} interferograms (log: {log})")
     run(cmd, log, cwd=work)
 

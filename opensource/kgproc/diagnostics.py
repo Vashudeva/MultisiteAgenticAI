@@ -289,6 +289,9 @@ def tcoh_stats(cfg: Config, key: str, workdir: Path | None = None, label: str = 
         lon, lat = X, Y
     xm, ym = _metric(cfg).transform(lon, lat)
     v = tc[valid]
+    if v.size == 0:
+        raise StepError(f"{f}: temporal coherence is zero everywhere, so the MintPy inversion did not finish "
+                        f"(interrupted run?). Move {wd} aside and run hyp3-mintpy again")
     s = {"track": key, "label": label, "workdir": str(wd), "pixels": int(valid.sum()),
          "interferograms": len(pairs), "dates": len(dates),
          "percentiles_50_90_99_999": [round(float(q), 3) for q in np.percentile(v, [50, 90, 99, 99.9])],
