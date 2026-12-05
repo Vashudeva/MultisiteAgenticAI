@@ -99,6 +99,17 @@ def agreement(e: str, h: str, radius_m: float) -> dict:
                     "rmse_after_bias_removal_mm_yr": float(np.sqrt(np.mean((d - bias) ** 2))),
                     "mad_difference_mm_yr": float(np.median(np.abs(d - bias)) * 1.4826),
                     "median_match_distance_m": float(np.median(dist[ok]))})
+        # robust version: drop pairs whose difference is a gross outlier (|d - median| > 5 x MAD-sigma,
+        # at least 5 mm/yr), e.g. unwrapping errors in one product (SARscape E-SBAS has rates of +-850 mm/yr)
+        mad = out["mad_difference_mm_yr"]
+        good = np.abs(d - bias) <= max(5.0 * mad, 5.0)
+        out["outlier_pairs_removed"] = int((~good).sum())
+        if good.sum() >= 10:
+            g_e, g_h, g_d = ve[good], vh[good], d[good]
+            b2 = float(np.median(g_d))
+            out.update({"pearson_r_clean": float(np.corrcoef(g_e, g_h)[0, 1]),
+                        "median_difference_clean_mm_yr": b2,
+                        "rmse_after_bias_removal_clean_mm_yr": float(np.sqrt(np.mean((g_d - b2) ** 2)))})
     return out
 
 
@@ -232,8 +243,9 @@ def write_report(agree: pd.DataFrame, ans: pd.DataFrame, folder: Path) -> Path:
          "Same agent tools, same settings; only the input product differs.", "",
          "## Level 1: products", ""]
     keep = [c for c in ("envi", "hyp3", "envi_points", "hyp3_points", "matched_points",
-                        "share_of_envi_points_matched", "pearson_r", "median_difference_hyp3_minus_envi_mm_yr",
-                        "rmse_after_bias_removal_mm_yr") if c in agree.columns]
+                        "share_of_envi_points_matched", "pearson_r", "spearman_rho", "median_difference_hyp3_minus_envi_mm_yr",
+                        "rmse_after_bias_removal_mm_yr", "mad_difference_mm_yr", "outlier_pairs_removed",
+                        "pearson_r_clean", "rmse_after_bias_removal_clean_mm_yr") if c in agree.columns]
     L += [_md(agree[keep]), "", "## Level 2: the agent's answers", ""]
     for (e, h), g in ans.groupby(["envi_dataset", "hyp3_dataset"], sort=False):
         tested = g[g.consistent.isin(["yes", "no"])]
@@ -265,7 +277,8 @@ def main(radius_m: float = 30.0, spec: str | None = None) -> int:
     B.to_csv(s.out(FOLDER, "answers.csv"), index=False)
     report = write_report(A, B, folder)
     pd.set_option("display.width", 200)
-    print("\n" + A[[c for c in ("envi", "hyp3", "matched_points", "pearson_r", "rmse_after_bias_removal_mm_yr")
+    print("\n" + A[[c for c in ("envi", "hyp3", "matched_points", "pearson_r", "spearman_rho", "rmse_after_bias_removal_mm_yr",
+                                       "outlier_pairs_removed", "pearson_r_clean", "rmse_after_bias_removal_clean_mm_yr")
                     if c in A.columns]].to_string(index=False))
     t = B[B.consistent.isin(["yes", "no"])]
     print(f"\nConsistent agent answers: {int((t.consistent == 'yes').sum())} of {len(t)}")
@@ -304,7 +317,8 @@ def collect_all() -> int:
     by.to_csv(out / "answers_consistency_by_level.csv", index=False)
     L = ["# ENVI vs HyP3, all sites", "", "## Products", "",
          _md(A[[c for c in ("site", "envi", "hyp3", "matched_points", "pearson_r",
-                            "median_difference_hyp3_minus_envi_mm_yr", "rmse_after_bias_removal_mm_yr")
+                            "spearman_rho", "median_difference_hyp3_minus_envi_mm_yr", "rmse_after_bias_removal_mm_yr",
+                            "outlier_pairs_removed", "pearson_r_clean", "rmse_after_bias_removal_clean_mm_yr")
                 if c in A.columns]]),
          "", "## Agent answers consistent between ENVI and HyP3", "", _md(by), ""]
     if bench:
