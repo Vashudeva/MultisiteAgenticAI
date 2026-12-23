@@ -233,6 +233,14 @@ def normalise(plan: dict, question: str) -> tuple[dict, list[str]]:
                     params[name] = int(params[name].strip())
         step["params"] = params
         steps.append(step)
+    # The model sometimes repeats a step on a product the question does not name (e.g. the open-source twin).
+    # Drop the copy if the same action is planned on a named product; otherwise validate() refuses the plan.
+    on_named = {s["action"] for s in steps if s["dataset"] in mentioned}
+    extra = [s for s in steps if s["dataset"] is not None and s["dataset"] not in mentioned
+             and s["dataset"] in settings().products and s["action"] in on_named]
+    if extra:
+        steps = [s for s in steps if not any(s is x for x in extra)]
+        notes += [f"ignored a step on '{s['dataset']}', which the question does not name" for s in extra]
     # A cluster number the user never gave must come from the lookup step, not from the model.
     for k, step in enumerate(steps):
         if step["action"] == "cluster_series" and not clusters:

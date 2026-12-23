@@ -1,0 +1,608 @@
+{
+ "_note": "Questions written on 23 Dec 2026, after the planner instructions were changed in response to failures in benchmark.json and before any run on them. Do not tune on these. Run: msai <site> bench --questions new",
+ "tasks": [
+  {
+   "id": "N101",
+   "category": "point",
+   "question": "What is the rate of ascending point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N102",
+   "category": "point",
+   "question": "I want to see how ascending point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N103",
+   "category": "point",
+   "question": "Is the movement of ascending point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N104",
+   "category": "point",
+   "question": "Test whether the velocity of ascending point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N105",
+   "category": "multi-step",
+   "question": "Which cluster is ascending point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "ascending",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "ascending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N106",
+   "category": "site",
+   "question": "How does San Giacomo dam move in the ascending data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ascending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N201",
+   "category": "point",
+   "question": "What is the rate of descending point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "descending",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N202",
+   "category": "point",
+   "question": "I want to see how descending point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "descending",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N203",
+   "category": "point",
+   "question": "Is the movement of descending point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "descending",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N204",
+   "category": "point",
+   "question": "Test whether the velocity of descending point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "descending",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N205",
+   "category": "multi-step",
+   "question": "Which cluster is descending point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "descending",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N206",
+   "category": "site",
+   "question": "How does San Giacomo dam move in the descending data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "descending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N301",
+   "category": "point",
+   "question": "What is the rate of vertical point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N302",
+   "category": "point",
+   "question": "I want to see how vertical point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N303",
+   "category": "point",
+   "question": "Is the movement of vertical point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N304",
+   "category": "point",
+   "question": "Test whether the velocity of vertical point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N305",
+   "category": "multi-step",
+   "question": "Which cluster is vertical point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "vertical",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "vertical",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N306",
+   "category": "site",
+   "question": "How does San Giacomo dam move in the vertical data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "vertical",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N401",
+   "category": "point",
+   "question": "What is the rate of open-source ascending point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N402",
+   "category": "point",
+   "question": "I want to see how open-source ascending point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N403",
+   "category": "point",
+   "question": "Is the movement of open-source ascending point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N404",
+   "category": "point",
+   "question": "Test whether the velocity of open-source ascending point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N405",
+   "category": "multi-step",
+   "question": "Which cluster is open-source ascending point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_ascending",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_ascending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N406",
+   "category": "site",
+   "question": "How does San Giacomo dam move in the open-source ascending data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_ascending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N501",
+   "category": "point",
+   "question": "What is the rate of open-source descending point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N502",
+   "category": "point",
+   "question": "I want to see how open-source descending point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N503",
+   "category": "point",
+   "question": "Is the movement of open-source descending point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N504",
+   "category": "point",
+   "question": "Test whether the velocity of open-source descending point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N505",
+   "category": "multi-step",
+   "question": "Which cluster is open-source descending point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N506",
+   "category": "site",
+   "question": "How does San Giacomo dam move in the open-source descending data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N601",
+   "category": "point",
+   "question": "What is the rate of open-source vertical point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N602",
+   "category": "point",
+   "question": "I want to see how open-source vertical point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N603",
+   "category": "point",
+   "question": "Is the movement of open-source vertical point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N604",
+   "category": "point",
+   "question": "Test whether the velocity of open-source vertical point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N605",
+   "category": "multi-step",
+   "question": "Which cluster is open-source vertical point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_vertical",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_vertical",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N606",
+   "category": "site",
+   "question": "How does San Giacomo dam move in the open-source vertical data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_vertical",
+     "params": {
+      "site": "San Giacomo dam",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "NR01",
+   "category": "refusal",
+   "question": "Pick any open-source vertical point and analyse it.",
+   "expected": "refuse",
+   "datasets": [
+    "os_vertical"
+   ]
+  },
+  {
+   "id": "NR02",
+   "category": "refusal",
+   "question": "Is there a yearly cycle at point 8?",
+   "expected": "refuse"
+  }
+ ]
+}

@@ -39,10 +39,11 @@ def plan_question(question: str, model_client, planner: str) -> tuple[str, list 
         return "refused_by_guard", None, str(exc)
 
 
-def main(model: str | None = None) -> int:
+def main(model: str | None = None, questions: str = "", tag: str = "") -> int:
+    """questions='new' reads benchmark_new.json; tag is added to the output name so earlier tables are kept."""
     import pandas as pd
     from . import llm
-    file = settings().source.parent / "benchmark.json"
+    file = settings().source.parent / f"benchmark{'_' + questions if questions else ''}.json"
     if not file.is_file():
         raise SystemExit(f"No benchmark for this site ({file}). Copy sites/kaligandaki/benchmark.json and adapt it.")
     tasks = json.loads(file.read_text())["tasks"]
@@ -73,7 +74,8 @@ def main(model: str | None = None) -> int:
                      "plan": json.dumps(steps) if steps else message[:120]})
         print(f"{t['id']}: {'PASS' if passed else 'FAIL'}  {outcome}", flush=True)
     df = pd.DataFrame(rows)
-    out = settings().out("benchmark", f"benchmark_{planner.replace(':', '_').replace('/', '_')}.csv")
+    name = "_".join(x for x in (planner.replace(":", "_").replace("/", "_"), questions, tag) if x)
+    out = settings().out("benchmark", f"benchmark_{name}.csv")
     df.to_csv(out, index=False)
     run = df[df.outcome != "skipped"]
     print("\nBy category:")

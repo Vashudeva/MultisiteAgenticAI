@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import sys
 
 from . import TOOL_API, __version__
@@ -166,7 +167,7 @@ def cmd_selftest(_):
 
 def cmd_bench(a):
     from .bench import main
-    sys.exit(main(a.model))
+    sys.exit(main(a.model, a.questions, a.tag))
 
 
 def cmd_compare(a):
@@ -282,6 +283,8 @@ def main(argv=None):
     pl.set_defaults(func=cmd_plan)
     bn = sub.add_parser("bench")
     bn.add_argument("--model")
+    bn.add_argument("--questions", choices=["", "new"], default="", help="new = benchmark_new.json (unseen wordings)")
+    bn.add_argument("--tag", default="", type=lambda t: re.sub(r"[^\w-]", "_", t), help="added to the table's name")
     bn.set_defaults(func=cmd_bench)
     cp = sub.add_parser("compare")
     cp.add_argument("--radius", type=float, default=30.0, help="match radius between ENVI and HyP3 points (m)")

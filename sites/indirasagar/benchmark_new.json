@@ -1,0 +1,412 @@
+{
+ "_note": "Questions written on 23 Dec 2026, after the planner instructions were changed in response to failures in benchmark.json and before any run on them. Do not tune on these. Run: msai <site> bench --questions new",
+ "tasks": [
+  {
+   "id": "N101",
+   "category": "point",
+   "question": "What is the rate of PS point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "ps",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N102",
+   "category": "point",
+   "question": "I want to see how PS point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "ps",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N103",
+   "category": "point",
+   "question": "Is the movement of PS point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "ps",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N104",
+   "category": "point",
+   "question": "Test whether the velocity of PS point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "ps",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N105",
+   "category": "multi-step",
+   "question": "Which cluster is PS point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "ps",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "ps",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N106",
+   "category": "site",
+   "question": "How does bridge zone Z2 move in the PS data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "ps",
+     "params": {
+      "site": "bridge zone Z2",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N201",
+   "category": "point",
+   "question": "What is the rate of E-SBAS point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N202",
+   "category": "point",
+   "question": "I want to see how E-SBAS point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N203",
+   "category": "point",
+   "question": "Is the movement of E-SBAS point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N204",
+   "category": "point",
+   "question": "Test whether the velocity of E-SBAS point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N205",
+   "category": "multi-step",
+   "question": "Which cluster is E-SBAS point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "esbas",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "esbas",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N206",
+   "category": "site",
+   "question": "How does bridge zone Z2 move in the E-SBAS data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "esbas",
+     "params": {
+      "site": "bridge zone Z2",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N301",
+   "category": "point",
+   "question": "What is the rate of SBAS point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "sbas",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N302",
+   "category": "point",
+   "question": "I want to see how SBAS point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "sbas",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N303",
+   "category": "point",
+   "question": "Is the movement of SBAS point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "sbas",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N304",
+   "category": "point",
+   "question": "Test whether the velocity of SBAS point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "sbas",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N305",
+   "category": "multi-step",
+   "question": "Which cluster is SBAS point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "sbas",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "sbas",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N306",
+   "category": "site",
+   "question": "How does bridge zone Z2 move in the SBAS data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "sbas",
+     "params": {
+      "site": "bridge zone Z2",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "N401",
+   "category": "point",
+   "question": "What is the rate of HyP3 point 7?",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 7
+     }
+    }
+   ],
+   "pair": "N01"
+  },
+  {
+   "id": "N402",
+   "category": "point",
+   "question": "I want to see how HyP3 point 11 moved over the years.",
+   "expected": [
+    {
+     "action": "point",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 11
+     }
+    }
+   ],
+   "pair": "N02"
+  },
+  {
+   "id": "N403",
+   "category": "point",
+   "question": "Is the movement of HyP3 point 5 seasonal?",
+   "expected": [
+    {
+     "action": "seasonal",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 5
+     }
+    }
+   ],
+   "pair": "N03"
+  },
+  {
+   "id": "N404",
+   "category": "point",
+   "question": "Test whether the velocity of HyP3 point 9 changed during the record.",
+   "expected": [
+    {
+     "action": "changepoint",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 9
+     }
+    }
+   ],
+   "pair": "N04"
+  },
+  {
+   "id": "N405",
+   "category": "multi-step",
+   "question": "Which cluster is HyP3 point 12 part of? Plot that cluster over time.",
+   "expected": [
+    {
+     "action": "cluster_lookup",
+     "dataset": "os_descending",
+     "params": {
+      "point_id": 12
+     }
+    },
+    {
+     "action": "cluster_series",
+     "dataset": "os_descending",
+     "params": {
+      "cluster_id": "from_lookup"
+     }
+    }
+   ],
+   "pair": "N05"
+  },
+  {
+   "id": "N406",
+   "category": "site",
+   "question": "How does bridge zone Z2 move in the HyP3 data once the elevation effect is corrected?",
+   "expected": [
+    {
+     "action": "site",
+     "dataset": "os_descending",
+     "params": {
+      "site": "bridge zone Z2",
+      "correction": "elevation"
+     }
+    }
+   ],
+   "pair": "N06"
+  },
+  {
+   "id": "NR01",
+   "category": "refusal",
+   "question": "Pick any HyP3 point and analyse it.",
+   "expected": "refuse",
+   "datasets": [
+    "os_descending"
+   ]
+  },
+  {
+   "id": "NR02",
+   "category": "refusal",
+   "question": "Is there a yearly cycle at point 8?",
+   "expected": "refuse"
+  }
+ ]
+}

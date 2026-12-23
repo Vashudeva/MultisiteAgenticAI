@@ -18,7 +18,9 @@ Return ONE JSON object and nothing else:
 Actions and params (dataset is a step field, never inside params):
 - datasets: list products. dataset null, params {{}}
 - inspect: overview of one product. params {{}}
-- point / seasonal / changepoint: one measurement point. params {{"point_id": int}}
+- point: displacement history, rate or linear trend of one measurement point. params {{"point_id": int}}
+- seasonal: annual cycle of one measurement point (its trend is included). params {{"point_id": int}}
+- changepoint: change of rate of one measurement point (its rates are included). params {{"point_id": int}}
 - area: points within a radius of coordinates. params {{"longitude": num, "latitude": num, "radius_m": num}}
 - area_point: points within a radius of a measurement point. params {{"point_id": int, "radius_m": num}}
 - site: a REGISTERED named place (see the register below). params {{"site": "<registered name>"}}
@@ -33,6 +35,10 @@ only when the question asks for adjusted/corrected/elevation-checked results.
 
 Rules:
 - Use only datasets named in the question. Dataset keys: {datasets}.
+- Open-source (HyP3, MintPy) datasets only if the question says open-source, HyP3 or MintPy.
+- Plan only what is asked, with the fewest steps. No preparatory or extra steps (inspect, point, area_point,
+  elevation_check) unless the question asks for them. One question about one point is ONE step.
+- "<dataset> point <number>" gives both the dataset and the point ID: nothing is missing. It is never a cluster ID.
 - Copy point IDs, cluster IDs, coordinates and radii exactly from the question. Never invent them.
 - A named place is allowed only if it is in the site register given below; otherwise ask for coordinates.
 - To find a point's cluster and show it: cluster_lookup, then cluster_series with "from_lookup" (same dataset).
@@ -72,6 +78,12 @@ def _examples() -> str:
           json.dumps({"steps": [{"action": "cluster_lookup", "dataset": a, "params": {"point_id": 1250}},
                                 {"action": "cluster_series", "dataset": a, "params": {"cluster_id": "from_lookup"}}],
                       "missing_information": None})]
+    # One-step questions about one point (worded differently from the benchmark questions).
+    for q, action, ds, pid in ((f"How fast is {b} point 318 moving?", "point", b, 318),
+                               (f"Does {a} point 642 go up and down with the seasons?", "seasonal", a, 642),
+                               (f"Did {b} point 957 speed up or slow down at some date?", "changepoint", b, 957)):
+        ex += ["Q: " + q, json.dumps({"steps": [{"action": action, "dataset": ds, "params": {"point_id": pid}}],
+                                      "missing_information": None})]
     if named:
         z = named[0]["name"]
         ex += [f"Q: Analyse {z} in the {a} and {b} products after the elevation adjustment.",
