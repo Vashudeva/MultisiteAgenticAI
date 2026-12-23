@@ -64,16 +64,19 @@ def _dataset_help() -> str:
 
 
 def _examples() -> str:
-    """Few-shot examples built from this site's own datasets and register (or [llm] examples)."""
+    """Few-shot examples, built in the same way for every site from its own datasets and register.
+
+    No example may share its place, point, coordinates or radius with a benchmark question (bench.prompt_overlap
+    checks this). [llm] example_site in the site's settings.toml picks another named place than the first one.
+    """
     s = settings()
-    custom = s.llm.get("examples")
-    if custom:
-        return "\n".join(custom)
     keys = list(s.products)
     a = keys[0] if keys else "dataset"
     b = keys[1] if len(keys) > 1 else a
     named = [z for z in register() if z["geometry"] is not None]
-    lon, lat = s.site.get("reference_lon", 0.0), s.site.get("reference_lat", 0.0)
+    # A place near the site that is neither the reference point nor a benchmark location.
+    lon = round(s.site.get("reference_lon", 0.0) + 0.0137, 4)
+    lat = round(s.site.get("reference_lat", 0.0) - 0.0116, 4)
     ex = [f"Q: Which cluster contains {a} point 1250? Show its history.",
           json.dumps({"steps": [{"action": "cluster_lookup", "dataset": a, "params": {"point_id": 1250}},
                                 {"action": "cluster_series", "dataset": a, "params": {"cluster_id": "from_lookup"}}],
@@ -85,14 +88,15 @@ def _examples() -> str:
         ex += ["Q: " + q, json.dumps({"steps": [{"action": action, "dataset": ds, "params": {"point_id": pid}}],
                                       "missing_information": None})]
     if named:
-        z = named[0]["name"]
+        wanted = s.llm.get("example_site", named[0]["name"])
+        z = next((n["name"] for n in named if n["name"] == wanted), named[0]["name"])
         ex += [f"Q: Analyse {z} in the {a} and {b} products after the elevation adjustment.",
                json.dumps({"steps": [{"action": "site", "dataset": a, "params": {"site": z, "correction": "elevation"}},
                                      {"action": "site", "dataset": b, "params": {"site": z, "correction": "elevation"}}],
                            "missing_information": None})]
-    ex += [f"Q: Analyse the {b} points within 300 m of {lon} {lat}.",
+    ex += [f"Q: Analyse the {b} points within 450 m of {lon} {lat}.",
            json.dumps({"steps": [{"action": "area", "dataset": b,
-                                  "params": {"longitude": lon, "latitude": lat, "radius_m": 300}}],
+                                  "params": {"longitude": lon, "latitude": lat, "radius_m": 450}}],
                        "missing_information": None}),
            "Q: Analyse the landslide near the village.",
            json.dumps({"steps": [], "missing_information":

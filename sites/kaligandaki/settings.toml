@@ -117,15 +117,7 @@ group = "headworks"
 min_points = 5
 
 [llm]
-# few-shot examples used by the planner (as in the Kali Gandaki agent)
-examples = [
-  'Q: Which cluster contains vertical point 1250? Show its history.',
-  '{"steps":[{"action":"cluster_lookup","dataset":"vertical","params":{"point_id":1250}},{"action":"cluster_series","dataset":"vertical","params":{"cluster_id":"from_lookup"}}],"missing_information":null}',
-  'Q: Analyse zone D in the vertical and descending products after the elevation adjustment.',
-  '{"steps":[{"action":"site","dataset":"vertical","params":{"site":"zone D","correction":"elevation"}},{"action":"site","dataset":"descending","params":{"site":"zone D","correction":"elevation"}}],"missing_information":null}',
-  'Q: Analyse the landslide near the village.',
-  '{"steps":[],"missing_information":"Give the dataset and the longitude/latitude (or a registered site name)."}',
-]
+example_site = "zone F"         # named place used in the planner's example (not one of the benchmark questions)
 
 [web]
 datasets = ["vertical", "east", "ascending", "descending", "os_vertical", "os_east", "os_ascending", "os_descending"]   # order on the page

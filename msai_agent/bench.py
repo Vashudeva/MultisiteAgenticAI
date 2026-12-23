@@ -1,4 +1,7 @@
-"""Planner benchmark: local model + guard on held-out questions (sites/<site>/benchmark.json).
+"""Planner benchmark: local model + guard on questions with a known plan.
+
+sites/<site>/benchmark.json      the original questions; the planner prompt was revised after reading their failures
+sites/<site>/benchmark_new.json  other wordings, written before they were ever run and not used to tune the prompt
 
 Scores whether the validated plan equals the expected plan, and whether out-of-scope
 questions end without any tool call. Use it as the baseline before any fine-tuning.
@@ -39,6 +42,19 @@ def plan_question(question: str, model_client, planner: str) -> tuple[str, list 
         return "refused_by_guard", None, str(exc)
 
 
+def prompt_overlap(tasks: list[dict]) -> list[str]:
+    """IDs of questions whose action and parameters (place, point, coordinates, radius) also stand in a prompt example."""
+    from . import llm
+    lines = llm._examples().split("\n")
+    plans = [json.loads(x)["steps"] for x in lines if x.startswith("{")]
+
+    def keys(steps):
+        return {(a, p) for a, _, p in _canonical(steps) if p and ("cluster_id", "from_lookup") not in p}
+
+    shown = set().union(*(keys(p) for p in plans)) if plans else set()
+    return [t["id"] for t in tasks if isinstance(t["expected"], list) and keys(t["expected"]) & shown]
+
+
 def main(model: str | None = None, questions: str = "", tag: str = "") -> int:
     """questions='new' reads benchmark_new.json; tag is added to the output name so earlier tables are kept."""
     import pandas as pd
@@ -50,6 +66,8 @@ def main(model: str | None = None, questions: str = "", tag: str = "") -> int:
     _, planner = llm.models()
     planner = model or planner
     client = llm.client()
+    if shared := prompt_overlap(tasks):
+        print(f"WARNING: a prompt example has the same action and parameters as: {', '.join(shared)}")
     rows = []
     available = set(settings().products)
     for t in tasks:
