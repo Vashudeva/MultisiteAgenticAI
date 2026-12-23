@@ -435,22 +435,43 @@ def wants_map(question: str) -> bool:
     return bool(re.search(MAP_WORDS, question.lower()))
 
 
+def _numbers(value) -> list[float]:
+    if isinstance(value, bool) or value is None:
+        return []
+    if isinstance(value, (int, float)):
+        return [abs(float(value))]
+    if isinstance(value, dict):
+        return [n for v in value.values() for n in _numbers(v)]
+    if isinstance(value, (list, tuple)):
+        return [n for v in value for n in _numbers(v)]
+    return [abs(float(n)) for n in re.findall(r"\d+(?:\.\d+)?", str(value))]
+
+
 def check_narrative(text: str, evidence: str) -> tuple[str, list[str]]:
-    """Drop sentences about hazard or safety; report years that do not occur in the results."""
+    """Drop sentences about hazard, safety or a numbered point (single points are answered without the model).
+
+    Reports years, and values in mm or mm/yr, that do not occur in the results.
+    """
     sentences = re.split(r"(?<=[.!?])\s+", text.strip())
-    kept = [x for x in sentences if not re.search(BANNED, x.lower())]
+    kept = [x for x in sentences if not re.search(BANNED, x.lower()) and not re.search(r"\bpoint\s+#?\d", x.lower())]
+    body = " ".join(kept)
     allowed = set(re.findall(r"\b(?:19|20)\d{2}\b", evidence))
-    wrong = sorted({y for y in re.findall(r"\b(?:19|20)\d{2}\b", " ".join(kept)) if y not in allowed})
-    return " ".join(kept), wrong
+    wrong = {y for y in re.findall(r"\b(?:19|20)\d{2}\b", body) if y not in allowed}
+    measured = _numbers(json.loads(evidence).get("results"))
+    for found in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)(?=\s*(?:±|\+/-|to|and|-|–)?\s*(?:\d+(?:\.\d+)?)?\s*mm\b)", body):
+        half = 0.5 * 10.0 ** -len(found.partition(".")[2])
+        if not any(abs(float(found) - m) <= half + 1e-9 for m in measured):
+            wrong.add(f"{found} mm")
+    return body, sorted(wrong)
 
 
 WEB_NOTE = """
-The question comes from a visitor of a public web page who either drew an area on the map
-(scope 'selection'), picked a named structure (scope 'structure') or asked about the whole analysis
-window (scope 'global'). Answer the visitor's question from the results only. Start with one sentence
-on what was analysed (site, products, area, period). Use only the dates in first_date and last_date.
-Do not write about hazards, safety or risk at all; a fixed note on that is added below your text.
-At most 180 words.
+The question comes from a visitor of a public web page. 'direct_answer' has already been shown to the visitor.
+Write a short explanation that adds to it: what differs between the products and what limits the result.
+Do not repeat the list of rates, do not contradict direct_answer, and answer only the question that was asked.
+Zero candidate clusters means that no group of points passed the screening; it does not mean that nothing moves.
+Use only the dates in first_date and last_date. Do not write about hazards, safety or risk at all; a fixed note on
+that is added below your text. At most 120 words, plain sentences, no title.
 """
 
 
@@ -465,42 +486,84 @@ def _line_for(key: str, r: dict) -> str:
             + (f"; after elevation adjustment {adj:+.1f} mm/yr" if adj is not None else ""))
 
 
+def _place(key: str, name: str) -> dict:
+    """One registered structure in one product, raw and elevation-adjusted."""
+    from . import tools
+    r = tools.run("site", key, site=name, correction="none")
+    if r.get("status") == "success":
+        from .data import first_valid_zero, stack
+        from .sites import get as get_site, members, rate_with_interval
+        A = stack(key, "elevation")
+        m = members(A, get_site(r["site"])["geometry"])
+        r["median_rate_same_points_after_elevation_adjustment"] = tools._clean(
+            rate_with_interval(A.t, np.nanmedian(first_valid_zero(A.D[m]), axis=0)))
+    r["dataset"] = key
+    r["point_count"] = r.get("points", 0)
+    return r
+
+
+def _plain(text: str) -> dict:
+    return {"answer": text, "error": False, "statistics": [], "annotations": []}
+
+
 def handle(job: dict) -> dict:
-    from . import llm, tools
+    from . import llm, tools, webqa
     from .agent import compact
     from .guard import scope as scope_gate
     data = job.get("input") or {}
     question = str(data.get("question", ""))[:600]
-    reply = conversation(question)
+    _, now = webqa.split_follow_up(question)
+    reply = conversation(now)
     if reply:
-        return {"answer": reply, "error": False, "statistics": [], "annotations": []}
-    refusal = scope_gate(question)
+        return _plain(reply)
+    refusal = scope_gate(now)
     if refusal:
-        return {"answer": refusal, "error": False, "statistics": [], "annotations": []}
+        return _plain(refusal)
+    other = webqa.other_site(now, site_key())
+    if other:
+        return _plain(f"That question is about {other}, and I only hold the measurements of {settings().name}. "
+                      f"Choose {other} above the map and ask again.")
     requested = str(data.get("dataset", "all"))
-    keys = datasets() if requested in ("all", "all_available") else [requested]
-    keys = [k for k in keys if k in settings().products]
-    if not keys:
-        return {"answer": f"Unknown product '{requested}' for {settings().name}.", "error": True,
-                "statistics": [], "annotations": []}
+    if requested not in ("all", "all_available") and requested not in settings().products:
+        return {**_plain(f"Unknown product '{requested}' for {settings().name}."), "error": True}
+    single = webqa.point_answer(question, requested)
+    if single:
+        return _plain(single)
     scope = data.get("scope") or ("selection" if data.get("geometry") else "global")
-    low = question.lower()
+    todo = webqa.route(question, scope, str(data.get("structure", "")))
+    kind = todo["kind"]
+    if kind == "help":
+        return _plain(help_text())
+    if kind == "off_topic":
+        return _plain(webqa.OFF_TOPIC)
+    keys = webqa.products_for(now, requested)
+    low = now.lower()
     correction = "none" if any(w in low for w in ("raw", "uncorrected", "without adjust")) else "elevation"
     stats, annotations, lines = [], [], []
-    for key in keys:
-        if scope == "selection":
-            r = tools.run("selection", key, geometry=data.get("geometry"),
-                          radius_m=float(data.get("radius_m") or 200), correction="none")
-        elif scope == "structure":
-            r = tools.run("site", key, site=str(data.get("structure", "")), correction="none")
-            if r.get("status") == "success":
-                from .data import first_valid_zero, stack
-                from .sites import get as get_site, members, rate_with_interval
-                A = stack(key, "elevation")
-                m = members(A, get_site(r["site"])["geometry"])
-                r["median_rate_same_points_after_elevation_adjustment"] = tools._clean(
-                    rate_with_interval(A.t, np.nanmedian(first_valid_zero(A.D[m]), axis=0)))
-        else:
+
+    if kind in ("selection", "area", "structure"):
+        texts = []
+        for name in todo.get("names", [""]):
+            rows = []
+            for key in keys:
+                if kind == "structure":
+                    r = _place(key, name)
+                else:
+                    geometry, radius = data.get("geometry"), float(data.get("radius_m") or 200)
+                    if kind == "area":
+                        geometry, radius = {"type": "Point", "coordinates": list(todo["lonlat"])}, float(todo["radius_m"])
+                    r = tools.run("selection", key, geometry=geometry, radius_m=radius, correction="none")
+                    r["dataset"], r["point_count"] = key, r.get("points", 0)
+                rows.append(r)
+                lines.append(_line_for(key, r))
+            stats += rows
+            title = ("The drawn area" if kind == "selection" else
+                     f"Within {todo['radius_m']:.0f} m of {todo['lonlat'][0]}, {todo['lonlat'][1]}" if kind == "area" else
+                     next((r["label"] for r in rows if r.get("label") and r.get("site")), name))
+            texts.append(webqa.area_text(title, rows))
+        direct = "\n".join(texts)
+    elif kind == "clusters":
+        for key in keys:
             try:
                 st, ann = _global(key, correction)
             except Exception as exc:                       # keep the other products
@@ -508,22 +571,23 @@ def handle(job: dict) -> dict:
             stats.append(st)
             annotations.extend(ann)
             if "clusters" in st:
-                top = (st.get("strongest_clusters") or [{}])[0]
                 lines.append(f"{key} ({'elevation-adjusted' if correction == 'elevation' else 'raw'}): "
-                             f"{st['clusters']} candidate clusters, {st['cluster_points']} points"
-                             + (f"; strongest: cluster {top['cluster_id']}, {top['point_count']} points, "
-                                f"{top['median_velocity_mm_yr']:+.1f} mm/yr, {round(top['distance_to_reference_m'] or 0, -1):.0f} m "
-                                f"{top['direction_from_reference']} of {settings().reference_name}" if top else ""))
+                             f"{st['clusters']} candidate clusters, {st['cluster_points']} points")
             else:
                 lines.append(f"{key}: {st.get('message', 'no result')}")
-            continue
-        r["dataset"] = key
-        r["point_count"] = r.get("points", 0)
-        stats.append(r)
-        lines.append(_line_for(key, r))
-    if not wants_map(question):
+        direct = webqa.clusters_text(stats)
+    else:
+        for key in keys:
+            if kind == "cluster":
+                stats += [{**tools.run("cluster_series", key, cluster_id=i, correction=correction), "dataset": key} for i in todo["ids"]]
+            else:
+                action = {"elevation": "elevation_check", "zones": "zones", "overview": "inspect"}[kind]
+                stats.append({**tools.run(action, key), "dataset": key})
+        direct = {"cluster": webqa.cluster_text, "elevation": webqa.elevation_text, "zones": webqa.zones_text,
+                  "overview": webqa.overview_text}[kind](stats)
+    if not wants_map(now):
         annotations = []
-    evidence = json.dumps({"site": settings().name, "question": question, "scope": scope,
+    evidence = json.dumps({"site": settings().name, "question": now, "direct_answer": direct,
                            "results": [compact(s) for s in stats]}, default=str)
     narrative = ""
     try:
@@ -534,16 +598,17 @@ def handle(job: dict) -> dict:
             narrative, wrong = check_narrative(llm.chat(client, model, llm.REPORT_RULES + WEB_NOTE, prompt), evidence)
             if not wrong:
                 break
-            prompt = evidence + f"\nYour previous text used years that are not in the results ({', '.join(wrong)}). Rewrite it."
+            prompt = evidence + (f"\nYour previous text used years or values that are not in the results ({', '.join(wrong)}). "
+                                 "Rewrite it.")
         else:
-            narrative = "(The written summary was withheld because it did not match the measured dates.)"
+            narrative = "(The written explanation was withheld because it did not match the measured dates or values.)"
     except Exception as exc:                               # noqa: BLE001
-        narrative = f"(The local model could not write a summary: {exc})"
-    footer = ["", "--- Measured values (deterministic tools, not independently validated) ---", *lines,
+        narrative = f"(The local model could not write an explanation: {exc})"
+    footer = ["", *(["--- Measured values (deterministic tools, not independently validated) ---", *lines] if lines else []),
               "Screening results only: shared atmosphere, the reference point and elevation-correlated delay can "
               "produce coherent motion. No hazard or safety statement is made."]
-    return {"answer": narrative.strip() + "\n" + "\n".join(footer), "error": False,
-            "statistics": stats[:24], "annotations": annotations[:24]}
+    return {"answer": direct + "\n\n" + narrative.strip() + "\n" + "\n".join(footer), "error": False,
+            "statistics": [s for s in stats if s.get("series")][:24], "annotations": annotations[:24]}
 
 
 # =========================================================================== worker loop

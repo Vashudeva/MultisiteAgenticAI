@@ -41,3 +41,37 @@
 .msai-disclaimer{font-size:11px;color:#73828d;margin-top:12px!important}
 [hidden]{display:none!important}
 @media (max-width:980px){.msai-layout{grid-template-columns:1fr}#msai-map{height:520px}.msai-head{flex-direction:column;align-items:flex-start}}
+/* L / D / A / B buttons, top right of the map */
+.msai-btns{position:relative}
+.msai-btns a.msai-btn{position:relative;display:block;width:30px;height:30px;text-align:center;cursor:pointer;font:700 14px/30px Arial,sans-serif!important;text-decoration:none!important;color:#1d2b36!important;background:#fff}
+.msai-btns a.msai-btn.msai-open{background:#e8f2f5!important}
+.msai-btns .msai-tip{display:none;position:absolute;right:36px;top:4px;white-space:nowrap;background:#1d2b36;color:#fff;font:400 12px/18px Arial,sans-serif;padding:2px 8px;border-radius:4px;pointer-events:none}
+.msai-btns a.msai-btn:hover .msai-tip{display:block}
+.msai-btns a.msai-btn.msai-open .msai-tip{display:none}
+.msai-menu{display:none;position:absolute;right:38px;min-width:190px;max-width:330px;max-height:480px;overflow-y:auto;background:#fff;border-radius:6px;box-shadow:0 1px 6px rgba(0,0,0,.35);padding:6px 0;font:400 12px/1.35 Arial,sans-serif;color:#1d2b36;z-index:1000}
+.msai-menu.msai-show{display:block}
+.msai-menu .msai-menu-title{font-weight:700;padding:2px 12px 4px}
+.msai-menu .msai-menu-sub{font-weight:600;color:#526574;padding:6px 12px 1px 24px;font-size:11px}
+.msai-menu button.msai-opt{display:block;width:100%;text-align:left;background:none;border:0;margin:0;padding:3px 10px 3px 24px;font:inherit;color:inherit;cursor:pointer;position:relative;text-transform:none;letter-spacing:normal;box-shadow:none;border-radius:0;min-height:0}
+.msai-menu button.msai-opt:hover{background:#eef5f7}
+.msai-menu button.msai-opt.msai-current{font-weight:700}
+.msai-menu button.msai-opt.msai-current::before{content:"\2713";position:absolute;left:8px}
+.msai-menu button.msai-opt.msai-opt-head{margin-top:6px;border-top:1px solid #e3eaed;padding-top:6px;color:#126a86}
+/* v1.1.1: compact "Data shown on the map" strip under the map */
+.msai-mapdata{border-top:1px solid var(--line);background:#f8fbfb;padding:6px 13px 4px;font-size:11.5px}
+.msai-mapdata-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+.msai-app .msai-mapdata label{display:inline;margin:0;font-size:11.5px;font-weight:650;white-space:nowrap}
+.msai-app .msai-mapdata #msai-layer-summary{margin:0;padding:2px 0;background:none;font-size:11.5px;flex:1 1 260px}
+.msai-app .msai-mapdata .msai-legend{margin:0;flex:0 1 240px;min-width:170px}
+.msai-clipbox{display:inline-flex;align-items:center;gap:6px}
+.msai-app .msai-mapdata select#msai-clip{width:auto;min-height:24px;padding:1px 6px;font-size:11.5px}
+.msai-app .msai-mapdata .msai-muted{margin:3px 0 0;font-size:11px}
+.msai-app h3.msai-first{margin-top:0}
+/* v1.1.3: map at half the screen height */
+.msai-app #msai-map{height:48vh;min-height:300px}
+.msai-app{width:min(1000px,96vw)}
+.msai-chat{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:4px 0 6px}
+.msai-chat:empty{display:none}
+.msai-msg{font-size:12.5px;line-height:1.45;padding:7px 10px;border-radius:10px;white-space:pre-wrap;max-width:92%}
+.msai-msg.msai-q{align-self:flex-end;background:#165d79;color:#fff}
+.msai-msg.msai-a{align-self:flex-start;background:#f0f5f6;color:#263d49}

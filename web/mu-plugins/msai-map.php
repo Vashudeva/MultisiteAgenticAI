@@ -4,12 +4,12 @@
  * Description: One public map for several InSAR case sites (Kali Gandaki, Cancano, Indirasagar, ...). WordPress only
  *              queues questions; one connector per site on the research computer answers them (REST namespace msai/v1).
  *              Independent of the Kaligandaki AI plugin (kali/v1, kali/v2): no shared options, routes or files.
- * Version: 1.0.0
+ * Version: 1.1.7
  */
 if (!defined('ABSPATH')) { exit; }
 
 const MSAI_NS = 'msai/v1';
-const MSAI_VERSION = '1.0.0';
+const MSAI_VERSION = '1.1.7';
 const MSAI_OFFLINE_AFTER = 90;      // seconds without contact before a site is shown as offline
 
 function msai_page_slug() { return apply_filters('msai_page_slug', 'multisiteai'); }
@@ -247,25 +247,27 @@ function msai_markup() {
       . '<nav id="msai-sites" class="msai-sites" aria-label="Case sites"></nav>'
       . '<p id="msai-site-text" class="msai-site-text"></p>'
       . '<div class="msai-layout"><div class="msai-map-pane"><div id="msai-map" aria-label="Map with InSAR measurement points"></div>'
-      . '<div class="msai-map-foot"><span id="msai-count">Loading map…</span><span id="msai-period"></span></div></div>'
-      . '<aside class="msai-side">'
+      . '<div class="msai-map-foot"><span id="msai-count">Loading map…</span><span id="msai-period"></span></div>'
+      . '<div class="msai-mapdata"><div class="msai-mapdata-row">'
       . '<label for="msai-layer">Points shown on the map</label><select id="msai-layer"></select>'
       . '<div class="msai-legend" aria-hidden="true"><span>−<span id="msai-clip-lo">10</span></span><i id="msai-ramp"></i><span>+<span id="msai-clip-hi">10</span> mm/yr</span></div>'
-      . '<p class="msai-muted" id="msai-legend-note">Velocity along the product\'s direction (line of sight, vertical or east-west). Red: away from the satellite / down / west.</p>'
-      . '<label for="msai-clip">Colour scale limit (mm/yr)</label><select id="msai-clip"><option>2</option><option>5</option><option selected>10</option><option>20</option><option>40</option></select>'
-      . '<h3>Ask the local AI</h3>'
-      . '<label for="msai-scope">What to analyse</label><select id="msai-scope">'
+      . '<span class="msai-clipbox"><label for="msai-clip">Colour scale limit (mm/yr)</label><select id="msai-clip"><option>2</option><option>5</option><option selected>10</option><option>20</option><option>40</option></select></span>'
+      . '</div><p class="msai-muted" id="msai-legend-note">Velocity along the product\'s direction (line of sight, vertical or east-west). Red: away from the satellite / down / west.</p></div></div>'
+      . '<aside class="msai-side">'
+      . '<h3 class="msai-first">Ask the local AI</h3>'
+      . '<label for="msai-scope" hidden>What to analyse</label><select id="msai-scope" hidden>'
       . '<option value="global">The whole analysis window</option><option value="structure">A named structure</option><option value="selection">The shape I draw on the map</option></select>'
       . '<div id="msai-structure-box"><label for="msai-structure">Structure</label><select id="msai-structure"></select></div>'
       . '<div id="msai-draw-box"><p class="msai-muted">Use the map toolbar: marker, line, rectangle or polygon. Only the last shape is analysed.</p>'
       . '<label for="msai-buffer">Marker radius / line buffer (m)</label><input id="msai-buffer" type="number" value="200" min="30" max="1000" step="10" />'
       . '<div id="msai-selection" class="msai-selection">No area drawn</div></div>'
-      . '<label for="msai-dataset">Product</label><select id="msai-dataset"></select>'
+      . '<label for="msai-dataset" hidden>Product</label><select id="msai-dataset" hidden></select>'
+      . '<div id="msai-chat" class="msai-chat" aria-live="polite"></div>'
       . '<label for="msai-question">Question</label><textarea id="msai-question" rows="4" maxlength="500"></textarea>'
       . '<button id="msai-ask" type="button">Ask</button>'
       . '<p id="msai-ask-status" class="msai-muted" role="status" aria-live="polite">The AI runs on the research computer, not on this website.</p>'
       . '</aside></div>'
-      . '<div class="msai-results"><h3>Results</h3><pre id="msai-answer">Choose a site and ask a question. Answers come from the measured values; the text is written by a local language model.</pre>'
+      . '<div class="msai-results"><h3>Detailed explanation</h3><pre id="msai-answer">Ask a question on the right. The short answer appears there; the full explanation appears here. Answers come from the measured values; the text is written by a local language model.</pre>'
       . '<div id="msai-areas"></div><div id="msai-charts"></div></div>'
       . '<p class="msai-disclaimer">Research prototype · Screening results from Sentinel-1 InSAR, not a safety assessment or warning system. Basemaps © OpenStreetMap contributors; imagery © Esri and its data providers.</p>'
       . '</section>';
